@@ -15,7 +15,7 @@
   var caseById = function (id) { return D.cases.filter(function (c) { return c.id === id; })[0]; };
   var price = function (k) { return D.prices[k] ? rp(D.prices[k][0]) : ''; };
   var buy = function (k) { return D.prices[k] ? D.prices[k][1] : D.links.laboru; };
-  var BRIEF = { erp: 10, review: 1, umkm: 8, dashboard: 0, automation: 1, iso: 9, change: 2, bom: 2, costing: 4, robot: 3, retainer: 7 };
+  var BRIEF = { ws: 10, erp: 10, review: 1, umkm: 8, dashboard: 0, automation: 1, iso: 9, change: 2, bom: 2, costing: 4, robot: 3, retainer: 7 };
   var org = function (k) { return D.org[k] || { name: k }; };
   var orgLink = function (k, cls) { var o = org(k); return o.url ? '<a class="' + (cls || 'olink') + '" href="' + o.url + '"' + EXT + '>' + esc(o.name) + ' <span aria-hidden="true">↗</span></a>' : '<span class="' + (cls || 'olink') + '">' + esc(o.name) + '</span>'; };
   var gFilter = 'all', gAll = false, lbList = [], lbIdx = 0;
