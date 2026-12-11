@@ -1,35 +1,38 @@
 /* Gaya "web shadow" (neumorphism) untuk semua demo: permukaan abu lembut yang timbul,
    aksen biru tua dan kuning. Dimuat setelah demo.css dan menimpa token warnanya. */
 :root,:root[data-skin="mat"],:root[data-mode="deep"]{
-  --bg:#e6e9ef; --surface:#e6e9ef; --surface-2:#dde1e8; --fg:#1b2240; --fg-2:#666e8c;
-  --rule:rgba(27,34,64,.08); --rule-2:rgba(27,34,64,.05);
-  --accent:#1f35a8; --accent-fg:#fff; --hl:#f2c230; --hl-fg:#1b2240; --solid:#1f35a8; --solid-fg:#fff;
-  --ok:#1f8a5a; --warn:#a87400; --bad:#c2413b; --info:#1f35a8;
-  --ok-bg:rgba(31,138,90,.12); --warn-bg:rgba(242,194,48,.22); --bad-bg:rgba(194,65,59,.12); --info-bg:rgba(31,53,168,.1);
-  --grid:rgba(27,34,64,.05);
-  --neu-hi:#ffffff; --neu-lo:#c3c9d5;
-  --neu:7px 7px 16px var(--neu-lo),-7px -7px 16px var(--neu-hi);
-  --neu-sm:4px 4px 9px var(--neu-lo),-4px -4px 9px var(--neu-hi);
-  --neu-in:inset 4px 4px 9px var(--neu-lo),inset -4px -4px 9px var(--neu-hi);
+  /* PE Soft UI (standar 3 aplikasi) dengan aksen hijau LABORU solid, tanpa gradasi */
+  --bg:#E6E8ED; --surface:#E9EBF0; --surface-2:#DFE2E8; --fg:#16171C; --fg-2:#6B6F7B;
+  --rule:rgba(22,23,28,.07); --rule-2:rgba(22,23,28,.05);
+  --accent:#1d7a50; --accent-fg:#fff; --hl:#1d7a50; --hl-fg:#fff; --solid:#1d7a50; --solid-fg:#fff; --acs:#DCEFE3;
+  --ok:#12B76A; --warn:#B98300; --bad:#F04438; --info:#2E90FA;
+  --ok-bg:rgba(18,183,106,.12); --warn-bg:rgba(245,176,0,.18); --bad-bg:rgba(240,68,56,.12); --info-bg:rgba(46,144,250,.12);
+  --grid:rgba(22,23,28,.05);
+  --neu-hi:rgba(255,255,255,.92); --neu-lo:rgba(163,169,184,.62);
+  --neu:6px 6px 14px var(--neu-lo),-6px -6px 14px var(--neu-hi);
+  --neu-sm:3px 3px 7px var(--neu-lo),-3px -3px 7px var(--neu-hi);
+  --neu-in:inset 3px 3px 6px var(--neu-lo),inset -3px -3px 6px var(--neu-hi);
   --shadow:var(--neu);
   color-scheme:light;
 }
 body{background:var(--bg);color:var(--fg)}
 [data-skin-toggle]{display:none!important}
-.demo-note{background:var(--hl);color:var(--hl-fg)}
+.demo-note{background:var(--fg);color:#fff}
+.demo-note a{color:#fff}
 .side{background:var(--bg);border-right:0;box-shadow:6px 0 18px -10px var(--neu-lo)}
 .top{border-bottom:0}
 .card,.kpi,.tw,.ag,.opt,.rb,.drawer{border:0!important;border-radius:18px;background:var(--surface);box-shadow:var(--neu)}
 .card,.kpi{padding:16px 18px}
-.kpi .v{color:var(--accent)}
+.kpi .v{color:var(--fg);font-family:var(--f-display);font-weight:700}
 .note{border:0;border-radius:14px;background:var(--surface);box-shadow:var(--neu-in)}
 .btn,.seg,.stepper button,select,input[type="text"],input[type="search"],input[type="number"],input[type="date"],textarea{border:0!important;border-radius:12px;background:var(--surface);box-shadow:var(--neu-sm)}
 select,input[type="text"],input[type="search"],input[type="number"],input[type="date"],textarea{box-shadow:var(--neu-in)}
 .btn:hover{box-shadow:var(--neu-in)}
-.btn.pri{background:var(--accent);color:#fff;box-shadow:4px 4px 10px rgba(31,53,168,.35),-4px -4px 9px var(--neu-hi)}
+.btn.pri{background:var(--accent);color:#fff;box-shadow:var(--neu-sm)}
+.btn.pri:hover{background:#15603f}
 .seg{overflow:hidden;padding:3px;gap:3px}
 .seg button{border-radius:10px;background:transparent}
-.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.seg button[aria-pressed="true"]{background:var(--bg);color:var(--accent);box-shadow:var(--neu-in)}
 .nav button{border-radius:12px}
 .nav button[aria-current="page"]{background:var(--surface);color:var(--accent);box-shadow:var(--neu-in)}
 .nav button:hover{background:transparent;box-shadow:var(--neu-sm)}
@@ -69,3 +72,10 @@ pre.mail{border:0;border-radius:14px;box-shadow:var(--neu-in)}
 .days b{font-family:var(--f-body);font-size:44px;line-height:1;color:var(--accent);padding:8px 14px;border-radius:16px;box-shadow:var(--neu-in)}
 .g-2-1{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
 @media (max-width:620px){.mb-r{grid-template-columns:96px minmax(0,1fr) 52px}}
+
+/* PE Soft UI: judul kondensed kapital, label mono, ukuran padat */
+body{font-size:13.5px}
+.top h1,.card>h3{font-family:var(--f-display);text-transform:uppercase;letter-spacing:.03em}
+.t th,.kpi .l{font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.06em;font-size:10.5px}
+.mb-t b{background:var(--fg)}
+.tips li{border-left-color:var(--accent)}

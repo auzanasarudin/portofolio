@@ -25,9 +25,9 @@ tr.click:hover td{background:rgba(31,53,168,.04)}
 .ob{padding:10px 12px;border-radius:14px;box-shadow:var(--neu-sm);display:grid;gap:6px}
 .ob.sent{opacity:.55}
 .ob pre{margin:0;white-space:pre-wrap;font:12.5px/1.5 var(--f-body)}
-.chat{height:440px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:16px;box-shadow:var(--neu-in);background:#e3e7df}
+.chat{height:440px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:16px;box-shadow:var(--neu-in);background:var(--bg)}
 .cm{max-width:85%;padding:8px 11px;border-radius:12px;white-space:pre-wrap;font-size:13px;display:grid;gap:6px}
-.cm.me{align-self:flex-end;background:#d7f5c9}
+.cm.me{align-self:flex-end;background:#DCEFE3}
 .cm.bot{align-self:flex-start;background:#fff}
 .chat-in{display:flex;gap:8px;margin-top:10px}
 .chat-in input{flex:1}
