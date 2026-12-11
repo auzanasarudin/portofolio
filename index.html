@@ -46,6 +46,9 @@
 
 <main id="main">
   <!-- ============ HERO ============ -->
+  <div class="only-deep"><section id="untuk" class="seg-banner" hidden>
+    <div class="wrap"><div class="sb" id="segBanner"></div></div>
+  </section></div>
   <section class="hero" id="top">
     <div class="bigword only-deep" aria-hidden="true" id="bigword">PORTOFOLIO</div>
     <div class="wrap hero-grid">
@@ -53,9 +56,10 @@
         <p class="eyebrow" id="hRole"></p>
         <p class="hello" id="hHello">Halo, saya</p>
         <h1 class="name">Auzan <br>Asarudin<i>.</i></h1>
-        <p class="hline" id="hLine"></p>
+        <p class="hline only-overview" id="hLine"></p><p class="hline only-deep" id="hLineDeep"></p>
         <ul class="hfeat only-overview" id="hFeat"></ul>
-        <div class="hero-cta"><a class="btn pri" href="#karya" id="hSee">Lihat karya</a><button type="button" class="btn ghost" data-mode-btn="deep"><span data-t="tb.toDeep">Buka lembar 2</span> <span aria-hidden="true">→</span></button></div>
+        <div class="hero-cta only-overview"><a class="btn pri" href="#karya" id="hSee">Lihat karya</a><button type="button" class="btn ghost" data-mode-btn="deep"><span data-t="tb.toDeep">Buka lembar 2</span> <span aria-hidden="true">→</span></button></div>
+        <div class="hero-cta only-deep"><a class="btn pri" href="#kontak" data-brief="7" id="hBook">Jadwalkan 20 menit</a><a class="btn ghost" href="#penawaran" id="hSol">Pilih solusi untuk usaha Anda</a></div>
         <ul class="hstats only-deep" id="hStats"></ul>
       </div>
       <div class="hero-screen only-deep" aria-label="Cuplikan karya">
@@ -71,6 +75,26 @@
   </section>
 
   <!-- ============ 01 KARYA (gallery) ============ -->
+  <!-- ============ JUALAN (Mendalam) ============ -->
+  <div class="only-deep deep-band" id="sell">
+    <section id="penawaran" class="sec">
+      <div class="wrap">
+        <div class="sh"><p class="num" id="offN"></p><h2 class="stack"><span id="offA"></span><em id="offB"></em></h2><p class="lead" id="offLead"></p></div>
+        <div class="seg-pick" id="segPick" role="tablist"></div>
+        <div class="seg-box" id="segBox"></div>
+        <div class="offers" id="offers"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ LAB 3D ============ -->
+  <section id="lab" class="sec">
+    <div class="wrap">
+      <div class="sh"><p class="num" id="labN"></p><h2 class="stack"><span id="labA"></span><em id="labB"></em></h2><p class="lead" id="labLead"></p></div>
+      <div class="lab3d" id="lab3d"></div>
+    </div>
+  </section>
+
   <section id="karya" class="sec">
     <div class="wrap">
       <div class="sh"><p class="num" id="s1n"></p><h2><span id="s1a"></span> <em id="s1b"></em></h2><p class="lead" id="s1lead"></p></div>
@@ -82,6 +106,14 @@
 
   <!-- ============ DEEP: kapabilitas, metode, masalah, studi kasus, riset ============ -->
   <div class="only-deep deep-band">
+    <section id="kerjasama" class="sec">
+      <div class="wrap">
+        <div class="sh"><h2 class="stack"><span id="ksA"></span><em id="ksB"></em></h2><p class="lead" id="ksLead"></p></div>
+        <ol class="ks-steps" id="ksSteps"></ol>
+        <ul class="ks-trust" id="ksTrust"></ul>
+        <div class="acts" style="margin-top:26px"><a class="btn pri" href="#kontak" data-brief="7" id="ksBook"></a><a class="btn ghost" href="#jasa" id="ksPrice"></a></div>
+      </div>
+    </section>
     <div class="wrap"><p class="num" id="deepIntro"></p></div>
     <section id="kapabilitas" class="sec">
       <div class="wrap">
@@ -144,7 +176,7 @@
   </section>
 
   <!-- ============ 04 PERJALANAN ============ -->
-  <section id="perjalanan" class="sec">
+  <section id="perjalanan" class="sec only-deep">
     <div class="wrap">
       <p class="num" id="s4n"></p>
       <h2 class="one"><span id="s4a"></span> <span id="s4b"></span></h2>
@@ -178,7 +210,7 @@
   </section>
 
   <!-- ============ 05 LABORU ============ -->
-  <section id="laboru" class="sec">
+  <section id="laboru" class="sec only-deep">
     <div class="wrap lab">
       <div class="lab-txt">
         <p class="num" id="s5n"></p>
@@ -273,5 +305,6 @@
 <script src="assets/js/scene.js"></script>
 <script src="assets/js/site.js"></script>
 <script src="assets/js/labo.js"></script>
+<script src="assets/js/lab3d.js"></script>
 </body>
 </html>

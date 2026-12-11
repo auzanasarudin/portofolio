@@ -15,7 +15,7 @@
   var caseById = function (id) { return D.cases.filter(function (c) { return c.id === id; })[0]; };
   var price = function (k) { return D.prices[k] ? rp(D.prices[k][0]) : ''; };
   var buy = function (k) { return D.prices[k] ? D.prices[k][1] : D.links.laboru; };
-  var BRIEF = { ws: 10, erp: 10, review: 1, umkm: 8, dashboard: 0, automation: 1, iso: 9, change: 2, bom: 2, costing: 4, robot: 3, retainer: 7 };
+  var BRIEF = { monitor: 11, reverse: 12, ws: 10, erp: 10, review: 1, umkm: 8, dashboard: 0, automation: 1, iso: 9, change: 2, bom: 2, costing: 4, robot: 3, retainer: 7 };
   var org = function (k) { return D.org[k] || { name: k }; };
   var orgLink = function (k, cls) { var o = org(k); return o.url ? '<a class="' + (cls || 'olink') + '" href="' + o.url + '"' + EXT + '>' + esc(o.name) + ' <span aria-hidden="true">↗</span></a>' : '<span class="' + (cls || 'olink') + '">' + esc(o.name) + '</span>'; };
   var gFilter = 'all', gAll = false, lbList = [], lbIdx = 0;
@@ -28,14 +28,14 @@
     document.querySelectorAll('[data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
     document.title = lang === 'id' ? 'Auzan Asarudin — Production Engineer · Data & Otomasi Manufaktur' : 'Auzan Asarudin — Production Engineer · Manufacturing Data & Automation';
     var nav = mode === 'deep'
-      ? [['karya', T('nav.karya')], ['studi', lang === 'id' ? 'Studi kasus' : 'Cases'], ['riwayat', lang === 'id' ? 'Riwayat' : 'History'], ['produk', T('nav.produk')], ['jasa', T('nav.jasa')], ['kontak', T('nav.kontak')]]
-      : [['karya', T('nav.karya')], ['tentang', T('nav.tentang')], ['pengakuan', lang === 'id' ? 'Pencapaian' : 'Achievements'], ['perjalanan', lang === 'id' ? 'Perjalanan' : 'Journey'], ['kontak', T('nav.kontak')]];
+      ? [['penawaran', lang === 'id' ? 'Solusi' : 'Solutions'], ['lab', '3D'], ['karya', T('nav.karya')], ['studi', lang === 'id' ? 'Studi kasus' : 'Cases'], ['jasa', T('nav.jasa')], ['kontak', T('nav.kontak')]]
+      : [['karya', T('nav.karya')], ['lab', '3D'], ['tentang', T('nav.tentang')], ['pengakuan', lang === 'id' ? 'Pencapaian' : 'Achievements'], ['kontak', T('nav.kontak')]];
     $('#nav').innerHTML = nav.map(function (n) { return '<a href="#' + n[0] + '">' + esc(n[1]) + '</a>'; }).join('');
     document.querySelectorAll('#modeSeg [data-mode-btn]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-mode-btn') === mode)); });
     $('#modeSeg').setAttribute('aria-label', T('mode.label'));
   }
   function rHero() {
-    set('hRole', tx(V.role)); set('hHello', tx(V.hello)); set('hLine', tx(V.line)); set('bigword', V.bigword);
+    set('hRole', tx(V.role)); set('hHello', tx(V.hello)); set('hLine', tx(V.line)); set('hLineDeep', tx(V.lineDeep)); set('hBook', tx(V.sell.book)); set('hSol', tx(V.sell.a).replace('.', '') + ' →'); set('bigword', V.bigword);
     $('#hSee').innerHTML = esc(tx(V.see)) + ' <span aria-hidden="true">↓</span>';
     $('#hStats').innerHTML = V.stats.map(function (s) { return '<li><b>' + (s[1] ? '<small>' + esc(tx(s[0])) + '</small>' + esc(s[1]) : esc(s[0])) + '</b><span>' + esc(tx(s[2])) + '</span></li>'; }).join('');
     $('#hFeat').innerHTML = V.heroFeat.map(function (f) { return '<li>' + (window.PixelIcon ? PixelIcon(f[0], 36) : '') + '<b>' + esc(tx(f[1])) + '</b><span>' + esc(tx(f[2])) + '</span></li>'; }).join('');
@@ -168,7 +168,31 @@
         '<div class="acts">' + (s.demo ? '<a class="btn sm pri" href="' + s.demo + '">' + esc(T('btn.demoSvc')) + AR + '</a>' : '') + '<a class="btn sm" href="#kontak" data-brief="' + BRIEF[s.id] + '" data-note="' + esc(tx(s.name)) + '">' + esc(T('btn.quote')) + AR + '</a></div></article>';
     }).join('');
   }
-  function renderAll() { rChrome(); rHero(); rReel(); rGallery(); rRecognition(); rBehind(); rJourney(); rLaboru(); rContact(); rDeep(); reveal(); document.dispatchEvent(new CustomEvent('site:render')); }
+  var seg = null;
+  var svcBy = function (id) { return D.services.filter(function (x) { return x.id === id; })[0]; };
+  var ICON = { monitor: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="9" width="36" height="24" rx="4"/><path d="M12 26l6-7 6 4 6-9 6 5"/><path d="M18 39h12M24 33v6"/></svg>', auto: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="7"/><path d="M24 7v6M24 35v6M7 24h6M35 24h6M12 12l4 4M32 32l4 4M12 36l4-4M32 16l4-4"/></svg>', tools: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 38l14-14M26 12a8 8 0 1 0 10 10l-6-2-2-6z"/><rect x="28" y="30" width="12" height="10" rx="2"/></svg>', reverse: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 16l14-8 14 8v16l-14 8-14-8z"/><path d="M10 16l14 8 14-8M24 24v16"/><circle cx="24" cy="8" r="1.5"/><circle cx="10" cy="32" r="1.5"/><circle cx="38" cy="32" r="1.5"/></svg>' };
+  function segLink(k) { return location.origin + location.pathname + '?untuk=' + k; }
+  function rSell() {
+    var X = V.sell; set('offN', X.n); set('offA', tx(X.a)); set('offB', tx(X.b)); set('offLead', tx(X.lead));
+    $('#segPick').innerHTML = D.segments.map(function (g, i) { return '<button type="button" role="tab" data-seg="' + g.k + '" aria-selected="' + (seg === g.k) + '"><small>0' + (i + 1) + '</small>' + esc(tx(g.n)) + '</button>'; }).join('');
+    var g = D.segments.filter(function (x) { return x.k === seg; })[0];
+    var demoBtns = function (g) { return g.demos.map(function (d) { return '<a class="btn sm" href="' + d[0] + '">' + esc(tx(d[1])) + AR + '</a>'; }).join(''); };
+    $('#segBox').innerHTML = g ? '<div class="sg-grid"><div><p class="eyebrow">' + esc(tx(X.pain)) + '</p><p>' + esc(tx(g.pain)) + '</p></div><div><p class="eyebrow">' + esc(tx(X.win)) + '</p><p>' + esc(tx(g.win)) + '</p></div></div><p class="eyebrow" style="margin-top:14px">' + esc(tx(X.try)) + '</p><div class="acts">' + demoBtns(g) + '<button type="button" class="btn sm ghost" data-copyseg="' + g.k + '">' + esc(tx(X.copy)) + '</button></div>' : '';
+    var order = g ? g.offers.concat(D.offers.map(function (o) { return o.k; }).filter(function (k) { return g.offers.indexOf(k) < 0; })) : D.offers.map(function (o) { return o.k; });
+    $('#offers').innerHTML = order.map(function (k, i) {
+      var o = D.offers.filter(function (x) { return x.k === k; })[0], sv = svcBy(o.svc), pr = sv ? (lang === 'id' ? rp(sv.idr) : 'US$' + Number(sv.usd).toLocaleString('en-US')) : '';
+      return '<article class="offer' + (g && i === 0 ? ' top' : '') + '"><div class="of-ic">' + ICON[o.icon] + '</div><h3>' + esc(tx(o.n)) + '</h3><p class="of-tag">' + esc(tx(o.tag)) + '</p><p class="of-pain">' + esc(tx(o.pain)) + '</p><p class="eyebrow">' + esc(tx(X.build)) + '</p><ul class="ticks">' + o.build.map(function (b) { return '<li>' + esc(tx(b)) + '</li>'; }).join('') + '</ul>' +
+        '<div class="of-demos">' + o.demos.map(function (d) { return '<a class="tlink" href="' + d[0] + '">' + esc(tx(d[1])) + AR + '</a>'; }).join('') + '</div>' +
+        '<div class="of-foot"><div class="price"><small>' + esc(tx(X.from)) + '</small>' + pr + (sv && sv.per ? ' <small>' + esc(tx(sv.per)) + '</small>' : '') + '</div><div class="acts"><button type="button" class="btn sm" data-lab3d="' + o.lab + '">' + esc(tx(X.see3d)) + '</button><a class="btn sm pri" href="#kontak" data-brief="' + BRIEF[o.svc] + '" data-note="' + esc(tx(o.n)) + '">' + esc(tx(X.quote)) + AR + '</a></div></div></article>';
+    }).join('');
+    var b = $('#untuk'); b.hidden = !g;
+    if (g) $('#segBanner').innerHTML = '<p class="eyebrow">' + esc(tx(X.forU)) + '</p><h2 class="sb-h">' + esc(tx(g.n)) + '</h2><p class="lead">' + esc(tx(g.win)) + '</p><div class="acts"><a class="btn pri" href="#kontak" data-brief="7" data-note="' + esc(tx(g.n)) + '">' + esc(tx(X.book)) + AR + '</a>' + demoBtns(g) + '</div>';
+    var Lb = V.lab; set('labN', Lb.n); set('labA', tx(Lb.a)); set('labB', tx(Lb.b)); set('labLead', tx(Lb.lead));
+    var K = V.ks; set('ksA', tx(K.a)); set('ksB', tx(K.b)); set('ksLead', tx(K.lead)); set('ksBook', tx(K.book)); set('ksPrice', tx(K.price));
+    $('#ksSteps').innerHTML = D.engage.steps.map(function (x) { return '<li><b>' + esc(tx(x[0])) + '</b><span>' + esc(tx(x[1])) + '</span></li>'; }).join('');
+    $('#ksTrust').innerHTML = D.engage.trust.map(function (x) { return '<li>' + esc(tx(x)) + '</li>'; }).join('');
+  }
+  function renderAll() { rChrome(); rHero(); rReel(); rGallery(); rRecognition(); rBehind(); rJourney(); rLaboru(); rContact(); rSell(); rDeep(); reveal(); document.dispatchEvent(new CustomEvent('site:render')); }
 
   /* ---------------- lightbox ---------------- */
   function openLb(i) {
@@ -191,7 +215,7 @@
     var apply = function () {
       mode = m; root.setAttribute('data-mode', m); gAll = false; rChrome(); rGallery(); setHash(); reveal();
       var el = anchor && document.getElementById(anchor);
-      if (el && el.offsetParent !== null) el.scrollIntoView({ block: 'start' }); else if (m === 'deep' && !anchor) { var d = $('#kapabilitas'); if (d) d.scrollIntoView({ block: 'start' }); } else window.scrollTo(0, 0);
+      if (el && el.offsetParent !== null) el.scrollIntoView({ block: 'start' }); else window.scrollTo({ top: 0, behavior: 'instant' });
       document.dispatchEvent(new CustomEvent('site:mode', { detail: m }));
     };
     if (document.startViewTransition && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) document.startViewTransition(apply); else apply();
@@ -220,6 +244,9 @@
     b = t.closest('[data-go-deep]'); if (b) return setMode('deep', b.getAttribute('data-go-deep'));
     b = t.closest('[data-filter]'); if (b) { gFilter = b.getAttribute('data-filter'); document.querySelectorAll('[data-filter]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); document.querySelectorAll('#gal .tile').forEach(function (x) { var i = +x.getAttribute('data-g'); x.hidden = tileHidden(D.gallery[i], i); x.classList.add('in'); }); syncMore(); return; }
     if (t.id === 'galMore') { gAll = true; document.querySelectorAll('#gal .tile').forEach(function (x) { x.hidden = false; x.classList.add('in'); }); syncMore(); return; }
+    b = t.closest('[data-seg]'); if (b) { seg = b.getAttribute('data-seg'); rSell(); return; }
+    b = t.closest('[data-copyseg]'); if (b) { var u = segLink(b.getAttribute('data-copyseg')); return copy(u, function (ok) { b.textContent = ok ? tx(V.sell.copied) : u; }); }
+    b = t.closest('[data-lab3d]'); if (b) { var lab = $('#lab'); if (lab) lab.scrollIntoView({ block: 'start' }); if (window.Lab3D) Lab3D.mode(b.getAttribute('data-lab3d')); return; }
     b = t.closest('[data-g]'); if (b) return openLb(+b.getAttribute('data-g'));
     b = t.closest('[data-reel]'); if (b) return showReel(+b.getAttribute('data-reel'));
     b = t.closest('[data-brief]'); if (b) prefill(b.getAttribute('data-brief'), b.getAttribute('data-note'));
@@ -256,8 +283,10 @@
   var h = location.hash.replace('#', ''), anchor = null;
   if (h && /^(en|id)?-?(deep)?$/.test(h)) { lang = /^en/.test(h) ? 'en' : /^id/.test(h) ? 'id' : (store.get('aa_lang') === 'en' ? 'en' : 'id'); if (/deep$/.test(h)) mode = 'deep'; }
   else { lang = store.get('aa_lang') === 'en' ? 'en' : 'id'; anchor = h; }
+  try { var q = new URLSearchParams(location.search).get('untuk'); if (q && D.segments.some(function (x) { return x.k === q; })) { seg = q; mode = 'deep'; anchor = null; } } catch (e) { /* lama */ }
   root.setAttribute('data-mode', mode);
   renderAll();
+  if (seg) { setHash(); window.scrollTo(0, 0); }
   if (anchor) { var el = document.getElementById(anchor); if (el) { if (el.offsetParent === null) { mode = 'deep'; root.setAttribute('data-mode', 'deep'); rChrome(); } el.scrollIntoView(); } }
   loadPrices();
   window.SiteAPI = { lang: function () { return lang; }, mode: function () { return mode; }, setMode: setMode, setLang: setLang, prefill: prefill, tx: tx, T: T };
