@@ -14,11 +14,11 @@
     shell: function (cfg) {
       var keys = Object.keys(cfg.views);
       document.body.innerHTML = '<div class="app"><div class="demo-note"><span>' + esc(cfg.note) + '</span><span><a href="../../index.html#karya">← Kembali ke portofolio</a> · <a href="../../index.html#kontak">Mau ini untuk perusahaan Anda?</a></span></div>' +
-        '<aside class="side"><div class="brand"><span id="logo"></span><div><b>' + esc(cfg.brand) + '</b><small>' + esc(cfg.sub) + '</small></div></div><nav class="nav" aria-label="Tampilan">' +
+        '<aside class="side"><div class="brand"><span class="lg"><img src="../../assets/img/laboru-logo.svg" alt="LABORU" width="150" height="33"></span><div><b>' + esc(cfg.brand) + '</b><small>' + esc(cfg.sub) + '</small></div></div><nav class="nav" aria-label="Tampilan">' +
         keys.map(function (k, i) { return '<button type="button" data-v="' + k + '"><i>' + String(i + 1).padStart(2, '0') + '</i>' + esc(cfg.views[k].label) + '</button>'; }).join('') +
         '</nav><div class="foot"><span>Perubahan tersimpan di browser ini saja.</span><button type="button" class="btn sm" id="reset">Reset data demo</button></div></aside>' +
-        '<main class="main"><header class="top"><div><h1 id="title"></h1><div class="sub" id="sub"></div></div><div class="tools" id="tools"></div></header><div class="view" id="view"></div></main></div>';
-      if (window.LaboSprite) document.getElementById('logo').innerHTML = LaboSprite.svg('happy', 34);
+        '<main class="main"><header class="top"><div><h1 id="title"></h1><div class="sub" id="sub"></div></div><div class="tools" id="tools"></div><span class="mascot" id="logo"></span></header><div class="view" id="view"></div></main></div>';
+      if (window.LaboSprite) document.getElementById('logo').innerHTML = LaboSprite.svg('happy', 46);
       function show(k) {
         if (!cfg.views[k]) k = cfg.first || keys[0];
         document.querySelectorAll('[data-v]').forEach(function (b) { if (b.getAttribute('data-v') === k) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });

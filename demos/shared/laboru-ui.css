@@ -1,0 +1,18 @@
+/* Seragam dengan 3 aplikasi utama (Robot Welding, Facility, BOM): PE Soft UI, aksen hijau LABORU,
+   logo LABORU di sidebar, maskot Labo di kanan atas, judul huruf biasa (bukan kapital kondensed). */
+:root{--ac:#1d7a50;--f-body:"Bahnschrift","Segoe UI",system-ui,sans-serif;--f-display:"Bahnschrift","Segoe UI",system-ui,sans-serif}
+body{font-family:var(--f-body);font-size:13.5px}
+.side{background:var(--bg,#E6E8ED);border-right:1px solid rgba(22,23,28,.08)}
+.brand{flex-direction:column;align-items:flex-start;gap:8px;padding:4px 4px 12px}
+.brand .lg{display:block;border-radius:12px;background:#1d7a50;padding:8px 12px;box-shadow:3px 3px 7px rgba(163,169,184,.62),-3px -3px 7px rgba(255,255,255,.92)}
+.brand .lg img{display:block;width:150px;height:auto}
+.brand b{font-size:14px;text-transform:none;letter-spacing:0;font-weight:700}
+.brand small{font-size:9.5px}
+.top{border-bottom:0;padding:16px 22px 10px;position:relative}
+.top h1{font-size:26px;text-transform:none;font-weight:600;letter-spacing:-.01em}
+.top .mascot{flex:none;display:block;margin-left:6px}
+.card>h3{font-size:15px;text-transform:none;letter-spacing:0;font-weight:700}
+.nav button[aria-current]{color:#1d7a50;font-weight:700}
+.demo-note{background:#16171C}
+@media (max-width:700px){.brand{flex-direction:row;align-items:center;padding:0 4px}.brand>div{display:none}.brand .lg{padding:5px 8px;flex:none}.brand .lg img{width:96px;min-width:96px}.top h1{font-size:21px}.top .mascot{display:none}}
+@media (max-width:620px){.g2,.g3,.g-2-1,.g-1-2{grid-template-columns:minmax(0,1fr)!important}}
