@@ -511,3 +511,6 @@ details.q p{padding:0 0 16px;color:var(--fg-2);max-width:72ch}
 .hl-kind{position:absolute;left:22px;top:22px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;background:var(--arc);color:#160a04;border-radius:999px;padding:3px 10px}
 .hl b{font-size:1.1em;padding:0 6px}.hl-d{color:var(--fg-2);font-size:.93em;padding:0 6px}.hl .tlink{padding:0 6px;margin-top:auto}
 @media (max-width:1050px){.hl-grid{grid-template-columns:minmax(0,1fr)}}
+/* harga tidak ditampilkan di portofolio; ada di halaman harga/ */
+.svc .price,.of-foot .price,.tier .pr{display:none}
+.svc .acts{margin-top:4px}

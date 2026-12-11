@@ -21,28 +21,19 @@
   var GO_DEEP = ['deep:top', L('Buka versi lengkap', 'Open the full version')];
 
   /* jawaban harga: di Ringkas tidak menyebut angka, hanya mengarahkan ke Mendalam */
-  function priceGate(body) {
-    if (!deep()) return id() ? 'Rincian jasa dan harganya ada di versi Mendalam, supaya halaman ini tetap ringkas. Mau saya antar ke sana?' : 'Service details and prices live in the Deep dive, so this page stays short. Shall I take you there?';
-    return body();
-  }
+  /* harga tidak disebut di portofolio; Labo mengarahkan ke halaman harga/ */
+  function priceGate() { return id() ? 'Daftar harga lengkap ada di halaman Harga: semua jasa, durasi, dan yang Anda terima. Buka lewat tombol di bawah, atau ceritakan kebutuhan Anda supaya saya bantu pilih paket yang pas.' : 'The full price list is on the Prices page: every service, its duration and what you get. Open it with the button below, or describe your need and I’ll help pick the right package.'; }
   function svcText(k) {
-    var s = svc(k); return priceGate(function () {
-      return tx(s.name) + ' — ' + (s.id === 'review' ? '' : tx(D.t.lbl.from) + ' ') + money(s) + (s.per ? ' ' + tx(s.per) : '') + ' · ' + tx(s.time) + '\n' + tx(s.problem) + '\n' + lines(s.get.map(tx));
-    });
+    var s = svc(k); if (!s) return priceGate();
+    return tx(s.name) + ' · ' + tx(s.time) + '\n' + tx(s.problem) + '\n' + lines(s.get.map(tx)) + '\n' + (id() ? 'Harganya ada di halaman Harga.' : 'Pricing is on the Prices page.');
   }
-  var SVC_HINT = [[/dashboard|oee/, 'dashboard'], [/excel|otomasi|automat|sheets/, 'automation'], [/\bbom|mbom|ebom/, 'bom'], [/robot|mesin|machine/, 'robot'], [/5s|bengkel|umkm|workshop/, 'umkm'], [/iso|audit/, 'iso'], [/bedah|review/, 'review'], [/perubahan|change|drawing/, 'change'], [/estimasi|costing|waktu proses/, 'costing'], [/bulanan|retainer|pendampingan|monthly/, 'retainer'], [/erp|naik kelas/, 'erp']];
+  var SVC_HINT = [[/erp|naik kelas/, 'erp'], [/monitor|sensor|iot/, 'monitor'], [/reverse|gambar hilang|tanpa gambar/, 'reverse'], [/dashboard|oee/, 'dashboard'], [/excel|otomasi|automat|sheets/, 'automation'], [/\bbom|mbom|ebom|bill of material/, 'bom'], [/robot|mesin|machine/, 'robot'], [/5s|bengkel|umkm|workshop/, 'umkm'], [/iso|audit/, 'iso'], [/bedah|review/, 'review'], [/perubahan|change|drawing/, 'change'], [/estimasi|costing|waktu proses/, 'costing'], [/bulanan|retainer|pendampingan|monthly/, 'retainer']];
   function allPrices() {
     var q = lastQ.toLowerCase(), hit = SVC_HINT.filter(function (h) { return h[0].test(q); })[0];
-    if (hit) return svcText(hit[1]);
-    return priceGate(function () {
-      return (id() ? 'Harga awal jasa:\n' : 'Starting prices:\n') + lines(D.services.map(function (s) { return tx(s.name) + ': ' + money(s) + (s.per ? ' ' + tx(s.per) : ''); })) + '\n' + tx(D.t.lbl.priceNote);
-    });
+    return hit ? svcText(hit[1]) : priceGate();
   }
-  function productPrices() {
-    var p = D.prices, f = function (k) { return rp(p[k][0]); };
-    if (!deep()) return id() ? 'Produk digital dijual dengan merek LABORU. Daftar lengkap dan harganya ada di versi Mendalam atau langsung di landing LABORU.' : 'Digital products are sold under the LABORU brand. The full list and prices are in the Deep dive or on the LABORU page.';
-    return (id() ? 'Beberapa produk LABORU:\n' : 'Some LABORU products:\n') + lines(['LABORU Level Up Core: ' + f('core'), 'LABORU Level Up Ultimate: ' + f('ultimate'), 'Company Preparation System: ' + f('r07'), 'Company Improvement System: ' + f('r08'), 'Ebook From Zero to Financial Freedom: ' + f('r09'), 'CV ATS Pack: ' + f('r01')]);
-  }
+  function productPrices() { return id() ? 'Produk digital dijual dengan merek LABORU: sistem kerja, ebook, toolkit, dan template. Harganya ada di halaman Harga.' : 'Digital products are sold under the LABORU brand: work systems, ebooks, toolkits and templates. Prices are on the Prices page.'; }
+
   function history() {
     return (id() ? 'Riwayat singkat (terbaru dulu):\n' : 'Short history (latest first):\n') + lines(D.timeline.map(function (t) { var o = D.org[t.o] || {}; return t.y + ' · ' + tx(t.what) + ' · ' + (o.name || tx(t.where)); }));
   }
@@ -110,7 +101,7 @@
     { id: 'costing', k: 'estimasi|estimate|costing|cost|biaya produksi|waktu standar|standard time|waktu proses|process time|consumable|penawaran harga|quotation|hpp|abc',
       a: function () { return (id() ? 'Estimasi waktu proses dan biaya consumable (las, machining, painting, assembly) adalah pekerjaan harian Auzan. Ia juga ikut pelatihan Activity-Based Costing.' : 'Estimating process time and consumable cost (welding, machining, painting, assembly) is Auzan’s daily work. He also trained in Activity-Based Costing.') + (deep() ? '\n\n' + svcText('costing') : ''); }, o: [['svc:costing', L('Jasa dan harga', 'Service and price')], ['brief:4', L('Tulis kebutuhan saya', 'Describe my need')]] },
     { id: 'price', k: 'harga|biaya|tarif|price|pricing|cost|rate|budget|how much|mahal|murah|bayar|fee|paket|package',
-      a: allPrices, o: function () { return deep() ? [['go:jasa', L('Semua jasa', 'All services')], ['brief:7', L('Minta penawaran', 'Ask for a quote')]] : [GO_DEEP]; } },
+      a: allPrices, o: [['href:harga/', L('Buka halaman Harga', 'Open the Prices page')], ['brief:7', L('Minta penawaran', 'Ask for a quote')]] },
     { id: 'pay', k: 'pembayaran|payment|dp|invoice|transfer|cicil|termin|garansi|warranty|bug|error|revisi gratis',
       a: function () { return tx(D.faq[4][1]) + '\n' + tx(D.faq[5][1]); }, o: [['deep:faq', L('FAQ', 'FAQ')]] },
     { id: 'nda', k: '!nda|rahasia|confidential|privasi|privacy|aman|secure|data kami|our data',

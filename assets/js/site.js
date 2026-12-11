@@ -13,8 +13,8 @@
   var rp = function (n) { return 'Rp' + Number(n).toLocaleString('id-ID'); };
   var EXT = ' target="_blank" rel="noopener"', AR = ' <span aria-hidden="true">→</span>';
   var caseById = function (id) { return D.cases.filter(function (c) { return c.id === id; })[0]; };
-  var price = function (k) { return D.prices[k] ? rp(D.prices[k][0]) : ''; };
-  var buy = function (k) { return D.prices[k] ? D.prices[k][1] : D.links.laboru; };
+  var price = function () { return ''; };   // harga hanya di halaman harga/
+  var buy = function (k) { return 'harga/#' + k; };
   var BRIEF = { monitor: 11, reverse: 12, ws: 10, erp: 10, review: 1, umkm: 8, dashboard: 0, automation: 1, iso: 9, change: 2, bom: 2, costing: 4, robot: 3, retainer: 7 };
   var org = function (k) { return D.org[k] || { name: k }; };
   var orgLink = function (k, cls) { var o = org(k); return o.url ? '<a class="' + (cls || 'olink') + '" href="' + o.url + '"' + EXT + '>' + esc(o.name) + ' <span aria-hidden="true">↗</span></a>' : '<span class="' + (cls || 'olink') + '">' + esc(o.name) + '</span>'; };
@@ -151,21 +151,21 @@
     rProducts(); rServices();
   }
   function rProducts() {
-    $('#showcase').innerHTML = D.showcase.map(function (p) { return '<article class="feat sc"><a class="shots" href="' + p.demo + '"><img src="' + p.img + '" width="1440" height="900" loading="lazy" alt="' + esc(tx(p.name)) + '"></a><div><p class="eyebrow">LABORU · ' + esc(T('lbl.demoNote')) + '</p><h3>' + esc(tx(p.name)) + '</h3><p>' + esc(tx(p.text)) + '</p><ul class="ticks">' + p.bullets.map(function (b) { return '<li>' + esc(tx(b)) + '</li>'; }).join('') + '</ul><div class="acts"><a class="btn pri" href="' + p.demo + '">' + esc(T('btn.demo')) + AR + '</a>' + (p.href ? '<a class="btn ghost" href="' + p.href + '" data-brief="10" data-note="' + esc(tx(p.name)) + '">' + esc(tx(p.priceTxt)) + '</a>' : '<a class="btn ghost" href="' + buy(p.k) + '"' + EXT + '>' + esc(T('btn.buy')) + ' · ' + price(p.k) + '</a>') + '</div></div></article>'; }).join('');
+    $('#showcase').innerHTML = D.showcase.map(function (p) { return '<article class="feat sc"><a class="shots" href="' + p.demo + '"><img src="' + p.img + '" width="1440" height="900" loading="lazy" alt="' + esc(tx(p.name)) + '"></a><div><p class="eyebrow">LABORU · ' + esc(T('lbl.demoNote')) + '</p><h3>' + esc(tx(p.name)) + '</h3><p>' + esc(tx(p.text)) + '</p><ul class="ticks">' + p.bullets.map(function (b) { return '<li>' + esc(tx(b)) + '</li>'; }).join('') + '</ul><div class="acts"><a class="btn pri" href="' + p.demo + '">' + esc(T('btn.demo')) + AR + '</a>' + (p.href ? '<a class="btn ghost" href="' + p.href + '" data-brief="10" data-note="' + esc(tx(p.name)) + '">' + esc(tx(p.priceTxt)) + '</a>' : '<a class="btn ghost" href="' + buy(p.k) + '">' + esc(T('btn.buy')) + '</a>') + '</div></div></article>'; }).join('');
     var f = D.featured;
     $('#featured').innerHTML = '<div class="feat"><div class="shots"><img src="' + f.img + '" width="1280" height="720" loading="lazy" alt="' + esc(f.name) + '"><img src="' + f.img2 + '" width="960" height="540" loading="lazy" alt=""></div><div><p class="eyebrow">LABORU</p><h3>' + esc(f.name) + '</h3><p>' + esc(tx(f.text)) + '</p><div class="tiers">' + f.tiers.map(function (t) { return '<div class="tier"><b>' + esc(t.name) + '</b><span>' + esc(tx(t.sub)) + '</span><div class="pr">' + price(t.k) + '</div></div>'; }).join('') + '</div><div class="acts"><a class="btn pri" href="' + D.links.laboru + '"' + EXT + '>' + esc(tx(f.cta)) + AR + '</a></div></div></div>';
     var rows = f.tiers.map(function (t) { return { k: t.k, name: f.name + ' · ' + t.name, who: D.products[3].who, text: t.sub }; }).concat(D.products);
-    $('#catalog').innerHTML = '<thead><tr><th>' + esc(T('lbl.product')) + '</th><th>' + esc(T('lbl.forWho')) + '</th><th class="r">' + esc(T('lbl.price')) + '</th><th></th></tr></thead><tbody>' + rows.map(function (p) { return '<tr><td><b>' + esc(p.name) + '</b><small>' + esc(tx(p.text)) + '</small></td><td>' + esc(tx(p.who)) + '</td><td class="r"><b>' + price(p.k) + '</b></td><td class="r"><a class="tlink" href="' + buy(p.k) + '"' + EXT + '>' + esc(T('btn.buy')) + '</a></td></tr>'; }).join('') + '</tbody>';
+    $('#catalog').innerHTML = '<thead><tr><th>' + esc(T('lbl.product')) + '</th><th>' + esc(T('lbl.forWho')) + '</th><th></th><th></th></tr></thead><tbody>' + rows.map(function (p) { return '<tr><td><b>' + esc(p.name) + '</b><small>' + esc(tx(p.text)) + '</small></td><td>' + esc(tx(p.who)) + '</td><td class="r"><b>' + price(p.k) + '</b></td><td class="r"><a class="tlink" href="' + buy(p.k) + '">' + esc(T('btn.buy')) + '</a></td></tr>'; }).join('') + '</tbody>';
     $('#pipeline').innerHTML = D.pipeline.map(function (p) { return '<article class="pcard"><span class="pill" style="align-self:flex-start">' + esc(T('lbl.prep')) + '</span><b>' + esc(p.name) + '</b><p>' + esc(tx(p.text)) + '</p><div class="foot"><a class="tlink" href="#kontak" data-brief="7" data-note="' + esc(p.name) + '">' + esc(T('btn.notify')) + '</a></div></article>'; }).join('');
   }
   function rServices() {
     $('#services').innerHTML = D.services.map(function (s) {
-      var ex = s.ex ? caseById(s.ex) : null, pr = lang === 'id' ? rp(s.idr) : 'US$' + Number(s.usd).toLocaleString('en-US');
+      var ex = s.ex ? caseById(s.ex) : null, pr = '';
       return '<article class="svc" id="svc-' + s.id + '"><span class="pill" style="align-self:flex-start">' + esc(tx(D.tiers[s.tier])) + '</span><h3>' + esc(tx(s.name)) + '</h3><p class="pb">' + esc(tx(s.problem)) + '</p><p style="font-size:.93em"><b>' + esc(T('lbl.forWho')) + ':</b> ' + esc(tx(s.who)) + '</p>' +
         '<ul class="ticks" style="margin:4px 0 6px">' + s.get.map(function (g) { return '<li>' + esc(tx(g)) + '</li>'; }).join('') + '</ul><p style="font-size:.9em;color:var(--fg-2)"><b>' + esc(T('lbl.limits')) + ':</b> ' + esc(tx(s.limits)) + '</p>' +
         (ex ? '<p style="font-size:.93em"><a class="tlink" href="#case-' + ex.id + '">' + esc(T('lbl.example')) + ': ' + esc(tx(ex.name)) + '</a></p>' : '') +
         '<div class="meta">' + esc(T('lbl.duration')) + ': ' + esc(tx(s.time)) + '</div><div class="price"><small>' + esc(T('lbl.from')) + '</small>' + pr + (s.per ? ' <small>' + esc(tx(s.per)) + '</small>' : '') + '</div>' +
-        '<div class="acts">' + (s.demo ? '<a class="btn sm pri" href="' + s.demo + '">' + esc(T('btn.demoSvc')) + AR + '</a>' : '') + '<a class="btn sm" href="#kontak" data-brief="' + BRIEF[s.id] + '" data-note="' + esc(tx(s.name)) + '">' + esc(T('btn.quote')) + AR + '</a></div></article>';
+        '<div class="acts">' + (s.demo ? '<a class="btn sm pri" href="' + s.demo + '">' + esc(T('btn.demoSvc')) + AR + '</a>' : '') + '<a class="btn sm" href="#kontak" data-brief="' + BRIEF[s.id] + '" data-note="' + esc(tx(s.name)) + '">' + esc(T('btn.quote')) + AR + '</a><a class="btn sm ghost" href="harga/#' + s.id + '">' + esc(T('btn.prices')) + '</a></div></article>';
     }).join('');
   }
   var seg = null;
@@ -180,10 +180,10 @@
     $('#segBox').innerHTML = g ? '<div class="sg-grid"><div><p class="eyebrow">' + esc(tx(X.pain)) + '</p><p>' + esc(tx(g.pain)) + '</p></div><div><p class="eyebrow">' + esc(tx(X.win)) + '</p><p>' + esc(tx(g.win)) + '</p></div></div><p class="eyebrow" style="margin-top:14px">' + esc(tx(X.try)) + '</p><div class="acts">' + demoBtns(g) + '<button type="button" class="btn sm ghost" data-copyseg="' + g.k + '">' + esc(tx(X.copy)) + '</button></div>' : '';
     var order = g ? g.offers.concat(D.offers.map(function (o) { return o.k; }).filter(function (k) { return g.offers.indexOf(k) < 0; })) : D.offers.map(function (o) { return o.k; });
     $('#offers').innerHTML = order.map(function (k, i) {
-      var o = D.offers.filter(function (x) { return x.k === k; })[0], sv = svcBy(o.svc), pr = sv ? (lang === 'id' ? rp(sv.idr) : 'US$' + Number(sv.usd).toLocaleString('en-US')) : '';
+      var o = D.offers.filter(function (x) { return x.k === k; })[0], sv = svcBy(o.svc), pr = '';
       return '<article class="offer' + (g && i === 0 ? ' top' : '') + '"><div class="of-ic">' + ICON[o.icon] + '</div><h3>' + esc(tx(o.n)) + '</h3><p class="of-tag">' + esc(tx(o.tag)) + '</p><p class="of-pain">' + esc(tx(o.pain)) + '</p><p class="eyebrow">' + esc(tx(X.build)) + '</p><ul class="ticks">' + o.build.map(function (b) { return '<li>' + esc(tx(b)) + '</li>'; }).join('') + '</ul>' +
         '<div class="of-demos">' + o.demos.map(function (d) { return '<a class="tlink" href="' + d[0] + '">' + esc(tx(d[1])) + AR + '</a>'; }).join('') + '</div>' +
-        '<div class="of-foot"><div class="price"><small>' + esc(tx(X.from)) + '</small>' + pr + (sv && sv.per ? ' <small>' + esc(tx(sv.per)) + '</small>' : '') + '</div><div class="acts"><button type="button" class="btn sm" data-lab3d="' + o.lab + '">' + esc(tx(X.see3d)) + '</button><a class="btn sm pri" href="#kontak" data-brief="' + BRIEF[o.svc] + '" data-note="' + esc(tx(o.n)) + '">' + esc(tx(X.quote)) + AR + '</a></div></div></article>';
+        '<div class="of-foot"><div class="price"><small>' + esc(tx(X.from)) + '</small>' + pr + (sv && sv.per ? ' <small>' + esc(tx(sv.per)) + '</small>' : '') + '</div><div class="acts"><button type="button" class="btn sm" data-lab3d="' + o.lab + '">' + esc(tx(X.see3d)) + '</button><a class="btn sm pri" href="#kontak" data-brief="' + BRIEF[o.svc] + '" data-note="' + esc(tx(o.n)) + '">' + esc(tx(X.quote)) + AR + '</a><a class="btn sm ghost" href="harga/#' + o.svc + '">' + esc(T('btn.prices')) + '</a></div></div></article>';
     }).join('');
     var b = $('#untuk'); b.hidden = !g;
     if (g) $('#segBanner').innerHTML = '<p class="eyebrow">' + esc(tx(X.forU)) + '</p><h2 class="sb-h">' + esc(tx(g.n)) + '</h2><p class="lead">' + esc(tx(g.win)) + '</p><div class="acts"><a class="btn pri" href="#kontak" data-brief="7" data-note="' + esc(tx(g.n)) + '">' + esc(tx(X.book)) + AR + '</a>' + demoBtns(g) + '</div>';
