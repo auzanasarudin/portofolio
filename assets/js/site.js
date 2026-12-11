@@ -28,8 +28,8 @@
     document.querySelectorAll('[data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
     document.title = lang === 'id' ? 'Auzan Asarudin — Production Engineer · Data & Otomasi Manufaktur' : 'Auzan Asarudin — Production Engineer · Manufacturing Data & Automation';
     var nav = mode === 'deep'
-      ? [['penawaran', lang === 'id' ? 'Solusi' : 'Solutions'], ['lab', '3D'], ['karya', T('nav.karya')], ['studi', lang === 'id' ? 'Studi kasus' : 'Cases'], ['jasa', T('nav.jasa')], ['kontak', T('nav.kontak')]]
-      : [['karya', T('nav.karya')], ['lab', '3D'], ['tentang', T('nav.tentang')], ['pengakuan', lang === 'id' ? 'Pencapaian' : 'Achievements'], ['kontak', T('nav.kontak')]];
+      ? [['penawaran', lang === 'id' ? 'Solusi' : 'Solutions'], ['lab', lang === 'id' ? '3D & prediktif' : '3D & predictive'], ['karya', T('nav.karya')], ['studi', lang === 'id' ? 'Studi kasus' : 'Cases'], ['jasa', T('nav.jasa')], ['kontak', T('nav.kontak')]]
+      : [['karya', T('nav.karya')], ['lab', lang === 'id' ? '3D & prediktif' : '3D & predictive'], ['tentang', T('nav.tentang')], ['pengakuan', lang === 'id' ? 'Pencapaian' : 'Achievements'], ['kontak', T('nav.kontak')]];
     $('#nav').innerHTML = nav.map(function (n) { return '<a href="#' + n[0] + '">' + esc(n[1]) + '</a>'; }).join('');
     document.querySelectorAll('#modeSeg [data-mode-btn]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-mode-btn') === mode)); });
     $('#modeSeg').setAttribute('aria-label', T('mode.label'));
@@ -188,6 +188,7 @@
     var b = $('#untuk'); b.hidden = !g;
     if (g) $('#segBanner').innerHTML = '<p class="eyebrow">' + esc(tx(X.forU)) + '</p><h2 class="sb-h">' + esc(tx(g.n)) + '</h2><p class="lead">' + esc(tx(g.win)) + '</p><div class="acts"><a class="btn pri" href="#kontak" data-brief="7" data-note="' + esc(tx(g.n)) + '">' + esc(tx(X.book)) + AR + '</a>' + demoBtns(g) + '</div>';
     var Lb = V.lab; set('labN', Lb.n); set('labA', tx(Lb.a)); set('labB', tx(Lb.b)); set('labLead', tx(Lb.lead));
+    $('#hlGrid').innerHTML = D.highlights.map(function (h) { return '<a class="hl" href="' + h.href + '"><span class="hl-img"><img src="assets/img/g/' + h.f + '-s.webp" width="720" height="450" loading="lazy" alt=""></span><span class="hl-kind">' + (h.kind === '3d' ? '3D' : (lang === 'id' ? 'Prediktif' : 'Predictive')) + '</span><b>' + esc(tx(h.t)) + '</b><span class="hl-d">' + esc(tx(h.d)) + '</span><span class="tlink">' + esc(T('btn.demo')) + AR + '</span></a>'; }).join('');
     var K = V.ks; set('ksA', tx(K.a)); set('ksB', tx(K.b)); set('ksLead', tx(K.lead)); set('ksBook', tx(K.book)); set('ksPrice', tx(K.price));
     $('#ksSteps').innerHTML = D.engage.steps.map(function (x) { return '<li><b>' + esc(tx(x[0])) + '</b><span>' + esc(tx(x[1])) + '</span></li>'; }).join('');
     $('#ksTrust').innerHTML = D.engage.trust.map(function (x) { return '<li>' + esc(tx(x)) + '</li>'; }).join('');
@@ -246,7 +247,7 @@
     if (t.id === 'galMore') { gAll = true; document.querySelectorAll('#gal .tile').forEach(function (x) { x.hidden = false; x.classList.add('in'); }); syncMore(); return; }
     b = t.closest('[data-seg]'); if (b) { seg = b.getAttribute('data-seg'); rSell(); return; }
     b = t.closest('[data-copyseg]'); if (b) { var u = segLink(b.getAttribute('data-copyseg')); return copy(u, function (ok) { b.textContent = ok ? tx(V.sell.copied) : u; }); }
-    b = t.closest('[data-lab3d]'); if (b) { var lab = $('#lab'); if (lab) lab.scrollIntoView({ block: 'start' }); if (window.Lab3D) Lab3D.mode(b.getAttribute('data-lab3d')); return; }
+    b = t.closest('[data-lab3d]'); if (b) { var lab = $('#lab'); if (lab) lab.scrollIntoView({ block: 'start' }); return; }
     b = t.closest('[data-g]'); if (b) return openLb(+b.getAttribute('data-g'));
     b = t.closest('[data-reel]'); if (b) return showReel(+b.getAttribute('data-reel'));
     b = t.closest('[data-brief]'); if (b) prefill(b.getAttribute('data-brief'), b.getAttribute('data-note'));
