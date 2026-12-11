@@ -1,4 +1,4 @@
-/* Seragam dengan 3 aplikasi utama (Robot Welding, Facility, BOM): PE Soft UI, aksen hijau LABORU,
+/* Seragam dengan 3 aplikasi utama (Robot Welding, Facility, BOM): Engineering Soft UI, aksen hijau LABORU,
    logo LABORU di sidebar, maskot Labo di kanan atas, judul huruf biasa (bukan kapital kondensed). */
 :root{--ac:#1d7a50;--f-body:"Bahnschrift","Segoe UI",system-ui,sans-serif;--f-display:"Bahnschrift","Segoe UI",system-ui,sans-serif}
 body{font-family:var(--f-body);font-size:13.5px}

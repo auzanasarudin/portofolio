@@ -1,7 +1,7 @@
 /* Gaya "web shadow" (neumorphism) untuk semua demo: permukaan abu lembut yang timbul,
    aksen biru tua dan kuning. Dimuat setelah demo.css dan menimpa token warnanya. */
 :root,:root[data-skin="mat"],:root[data-mode="deep"]{
-  /* PE Soft UI (standar 3 aplikasi) dengan aksen hijau LABORU solid, tanpa gradasi */
+  /* Engineering Soft UI (standar 3 aplikasi) dengan aksen hijau LABORU solid, tanpa gradasi */
   --bg:#E6E8ED; --surface:#E9EBF0; --surface-2:#DFE2E8; --fg:#16171C; --fg-2:#6B6F7B;
   --rule:rgba(22,23,28,.07); --rule-2:rgba(22,23,28,.05);
   --accent:#1d7a50; --accent-fg:#fff; --hl:#1d7a50; --hl-fg:#fff; --solid:#1d7a50; --solid-fg:#fff; --acs:#DCEFE3;
@@ -73,7 +73,7 @@ pre.mail{border:0;border-radius:14px;box-shadow:var(--neu-in)}
 .g-2-1{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
 @media (max-width:620px){.mb-r{grid-template-columns:96px minmax(0,1fr) 52px}}
 
-/* PE Soft UI: judul kondensed kapital, label mono, ukuran padat */
+/* Engineering Soft UI: judul kondensed kapital, label mono, ukuran padat */
 body{font-size:13.5px}
 .top h1,.card>h3{font-family:var(--f-display);text-transform:uppercase;letter-spacing:.03em}
 .t th,.kpi .l{font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.06em;font-size:10.5px}
