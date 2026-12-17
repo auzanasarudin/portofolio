@@ -159,13 +159,11 @@
     $('#pipeline').innerHTML = D.pipeline.map(function (p) { return '<article class="pcard"><span class="pill" style="align-self:flex-start">' + esc(T('lbl.prep')) + '</span><b>' + esc(p.name) + '</b><p>' + esc(tx(p.text)) + '</p><div class="foot"><a class="tlink" href="#kontak" data-brief="7" data-note="' + esc(p.name) + '">' + esc(T('btn.notify')) + '</a></div></article>'; }).join('');
   }
   function rServices() {
-    $('#services').innerHTML = D.services.map(function (s) {
-      var ex = s.ex ? caseById(s.ex) : null, pr = '';
-      return '<article class="svc" id="svc-' + s.id + '"><span class="pill" style="align-self:flex-start">' + esc(tx(D.tiers[s.tier])) + '</span><h3>' + esc(tx(s.name)) + '</h3><p class="pb">' + esc(tx(s.problem)) + '</p><p style="font-size:.93em"><b>' + esc(T('lbl.forWho')) + ':</b> ' + esc(tx(s.who)) + '</p>' +
-        '<ul class="ticks" style="margin:4px 0 6px">' + s.get.map(function (g) { return '<li>' + esc(tx(g)) + '</li>'; }).join('') + '</ul><p style="font-size:.9em;color:var(--fg-2)"><b>' + esc(T('lbl.limits')) + ':</b> ' + esc(tx(s.limits)) + '</p>' +
-        (ex ? '<p style="font-size:.93em"><a class="tlink" href="#case-' + ex.id + '">' + esc(T('lbl.example')) + ': ' + esc(tx(ex.name)) + '</a></p>' : '') +
-        '<div class="meta">' + esc(T('lbl.duration')) + ': ' + esc(tx(s.time)) + '</div><div class="price"><small>' + esc(T('lbl.from')) + '</small>' + pr + (s.per ? ' <small>' + esc(tx(s.per)) + '</small>' : '') + '</div>' +
-        '<div class="acts">' + (s.demo ? '<a class="btn sm pri" href="' + s.demo + '">' + esc(T('btn.demoSvc')) + AR + '</a>' : '') + '<a class="btn sm" href="#kontak" data-brief="' + BRIEF[s.id] + '" data-note="' + esc(tx(s.name)) + '">' + esc(T('btn.quote')) + AR + '</a><a class="btn sm ghost" href="harga/#' + s.id + '">' + esc(T('btn.prices')) + '</a></div></article>';
+    var C = D.catalog;
+    $('#services').innerHTML = C.cats.map(function (c) {
+      var ex = c.svc ? D.services.map(function (s) { return tx(s.name); }) : C.items.filter(function (i) { return i.c === c.k; }).map(function (i) { return i.n; });
+      return '<article class="svc" id="cat-' + c.k + '"><h3>' + esc(tx(c.n)) + '</h3><p class="pb">' + esc(tx(c.d)) + '</p><ul class="ticks" style="margin:4px 0 6px">' + ex.slice(0, 3).map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' +
+        '<div class="meta">' + ex.length + (lang === 'id' ? ' jasa' : ' services') + '</div><div class="acts"><a class="btn sm" href="harga/#k-' + c.k + '">' + esc(T('btn.prices')) + AR + '</a></div></article>';
     }).join('');
   }
   var seg = null;

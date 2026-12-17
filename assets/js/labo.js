@@ -198,7 +198,7 @@
     if (kind === 'n') return go(arg);
     if (kind === 'go') { scrollTo(arg); return face('happy', 1200); }
     if (kind === 'deep') { scrollTo(arg, true); return face('wow', 1200); }
-    if (kind === 'svc') { scrollTo('svc-' + arg, true); return face('happy', 1200); }
+    if (kind === 'svc') { scrollTo('cat-pabrik', true); return face('happy', 1200); }
     if (kind === 'brief') { if (!deep()) API.setMode('deep', 'kontak'); setTimeout(function () { API.prefill(arg); var k = document.getElementById('kontak'); if (k) k.scrollIntoView({ block: 'start' }); }, 60); if (window.innerWidth < 700) toggle(false); return face('happy', 1200); }
   }
   function route(text) {

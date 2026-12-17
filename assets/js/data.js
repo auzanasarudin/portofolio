@@ -68,8 +68,8 @@
         products: L('Produk digital', 'Digital products'),
         productsLead: L('Saya jual dengan merek LABORU. Sekali bayar, bisa dipakai offline.', 'Sold under the LABORU brand. Pay once, use offline.'),
         pipeline: L('Sedang saya siapkan untuk pabrik', 'Coming for factories'),
-        services: L('Jasa untuk pabrik, UMKM, dan bengkel', 'Services for plants, small businesses and workshops'),
-        servicesLead: L('Lingkupnya jelas, harga awalnya jelas, dan hasilnya alat yang bisa dipakai tim Anda sendiri. Saya kerjakan jarak jauh di luar jam kantor; kunjungan bisa di akhir pekan untuk area Jabodetabek.', 'Clear scope, a clear starting price, and a result your team can run on its own. Done remotely outside office hours; weekend visits are possible around Greater Jakarta.'),
+        services: L('Jasa untuk perusahaan dan perorangan', 'Services for companies and individuals'),
+        servicesLead: L('Saya kerjakan sendiri, saya ajari langsung, atau saya dampingi sampai selesai. Pilih kategori untuk melihat jasa, isi paket, dan harganya.', 'I do the work, teach you directly, or stay with you until it is done. Pick a category to see the services, what each package includes and the price.'),
         contactLead: L('Ceritakan masalahnya dalam dua-tiga kalimat. Saya balas dengan gambaran cara mengerjakan, perkiraan waktu, dan kisaran biaya. Belum ada kewajiban apa pun.', 'Describe the problem in two or three sentences. I’ll reply with an approach, a time estimate and a price range. No commitment yet.'),
         caps: L('Kemampuan', 'Capabilities'),
         capsLead: L('Disusun seperti Bill of Material: tiap baris ada buktinya dan seberapa sering saya memakainya.', 'Laid out like a BOM: each line has its evidence and how often I actually use it.'),
@@ -314,6 +314,117 @@
         limits: L('Jam yang tidak terpakai tidak dibawa ke bulan berikutnya.', 'Unused hours do not roll over.') }
     ],
     tiers: { entry: L('Awal', 'Entry'), standard: L('Standar', 'Standard'), premium: L('Premium', 'Premium') },
+
+    /* ---------------- katalog jasa (Done-For-You) ----------------
+       Saya yang mengerjakan, mengajari langsung, atau mendampingi sampai selesai. Tidak ada template untuk dikerjakan sendiri.
+       Harga dalam ribu rupiah, urutan: Simple, Standard, Professional, Advanced. null = tidak tersedia.
+       plus: true = harga Advanced adalah "mulai dari". last: 'custom' | 'monthly' menggantikan angka Advanced.
+       rel: id proyek perusahaan (daftar services) untuk lingkup yang lebih besar. Tambah jasa = tambah satu baris di items. */
+    catalog: {
+      levels: [
+        { k: 'free', n: L('Gratis · Perkenalan', 'Free · Intro'), p: 'Rp0', d: L('Konsultasi 10 menit, demo hasil kerja, dan rekomendasi awal.', 'A 10-minute consult, a demo of past work and a first recommendation.') },
+        { k: 'simple', n: 'Simple', p: L('Rp25–100 rb', 'Rp25–100k'), d: L('Perbaikan kecil, dokumen singkat, atau sesi singkat.', 'Small fixes, a short document or a short session.') },
+        { k: 'standard', n: 'Standard', p: L('Rp100–300 rb', 'Rp100–300k'), d: L('Saya kerjakan sampai selesai, hasil siap dipakai.', 'I finish the job; the result is ready to use.') },
+        { k: 'pro', n: 'Professional', p: L('Rp300–750 rb', 'Rp300–750k'), d: L('Lebih lengkap: desain, personalisasi, dan pendampingan.', 'More complete: design, personalisation and support.') },
+        { k: 'adv', n: 'Advanced', p: L('Rp750 rb–5 jt+', 'Rp750k–5m+'), d: L('Dibuat khusus, diimplementasikan, dan dilatihkan.', 'Custom-built, implemented and trained.') },
+        { k: 'ent', n: 'Enterprise', p: L('Sesuai penawaran', 'By quotation'), d: L('Proyek perusahaan, lintas departemen, dan kontrak maintenance.', 'Company projects, cross-department work and maintenance contracts.'), to: 'k-pabrik' }
+      ],
+      /* isi tiap paket. Kategori kelas memakai 'teach', lainnya 'work'. */
+      pkg: {
+        work: [
+          ['Bantuan singkat atau perbaikan sederhana', 'Hasil dalam bentuk file', '1 kali revisi kecil'],
+          ['Saya kerjakan sampai selesai, siap dipakai', 'Penjelasan singkat cara memakai hasilnya', '2 kali revisi'],
+          ['Desain dan isi disesuaikan dengan kebutuhan Anda', 'Konsultasi kebutuhan sebelum mulai', 'Pendampingan saat mulai dipakai', 'Revisi sesuai kesepakatan'],
+          ['Dibuat khusus dari nol', 'Konsultasi mendalam dan implementasi', 'Training langsung untuk pengguna', 'Pendampingan setelah serah terima']
+        ],
+        teach: [
+          ['Sesi 30–45 menit, satu topik', 'Belajar langsung dari kasus Anda'],
+          ['Sesi 60–90 menit', 'Praktik dengan file atau tugas Anda sendiri', 'Catatan ringkas setelah sesi'],
+          ['Sesi 2 jam dengan target yang disepakati', 'Latihan terarah dan umpan balik', 'Tanya jawab lewat chat 7 hari'],
+          ['Paket beberapa sesi', 'Materi disusun sesuai target Anda', 'Pendampingan sampai bisa mandiri']
+        ]
+      },
+      cats: [
+        { k: 'pabrik', n: L('Proyek perusahaan & pabrik', 'Company & plant projects'), d: L('Sistem monitoring, ERP, otomasi, dan audit untuk pabrik, workshop, dan UMKM.', 'Monitoring systems, ERP, automation and audits for plants, workshops and small businesses.'), svc: true },
+        { k: 'engineering', n: L('Engineering & manufaktur', 'Engineering & manufacturing'), d: L('Gambar teknik, BOM, SOP, dan analisis produksi per pekerjaan.', 'Technical drawings, BOMs, SOPs and production analysis, per job.') },
+        { k: 'office', n: L('Office, data & produktivitas', 'Office, data & productivity'), d: L('Excel, Google Sheets, laporan otomatis, dan presentasi.', 'Excel, Google Sheets, automated reports and presentations.') },
+        { k: 'otomasi', n: L('AI & otomasi bisnis', 'AI & business automation'), d: L('Chatbot, otomasi WhatsApp dan email, CRM, dan alat internal.', 'Chatbots, WhatsApp and email automation, CRM and internal tools.') },
+        { k: 'website', n: L('Website & digital', 'Websites & digital'), d: L('Portofolio, landing page, company profile, dan web aplikasi.', 'Portfolios, landing pages, company profiles and web apps.') },
+        { k: 'karier', n: L('Karier & personal branding', 'Career & personal branding'), d: L('CV, LinkedIn, portofolio, dan persiapan interview.', 'CVs, LinkedIn, portfolios and interview prep.') },
+        { k: 'akademik', n: L('Akademik & kreatif', 'Academic & creative'), d: L('Visualisasi riset, poster, infografis, dan format dokumen.', 'Research visuals, posters, infographics and document formatting.'),
+          note: 'Khusus dukungan teknis: editing, format, dan visualisasi. Saya tidak menulis tugas, skripsi, atau artikel ilmiah atas nama Anda.' },
+        { k: 'kelas', n: L('Kelas privat', 'Private lessons'), d: L('Saya yang mengajar langsung: Excel, AI, AutoCAD, CV, manufaktur.', 'I teach you directly: Excel, AI, AutoCAD, CVs, manufacturing.'), pkg: 'teach',
+          note: 'Harga per sesi untuk satu orang. Paket Advanced bisa berisi beberapa sesi. Kelas kelompok dan pelatihan perusahaan dihitung terpisah.' }
+      ],
+      items: [
+        /* engineering */
+        { id: 'autocad', c: 'engineering', n: 'Gambar AutoCAD 2D', d: 'Gambar ulang atau rapikan gambar kerja 2D dari sketsa, foto, atau file lama.', u: 'per gambar', p: [50, 150, 300, 750] },
+        { id: 'model3d', c: 'engineering', n: 'Model 3D part & assembly', d: 'Model 3D dari gambar 2D, ukuran manual, atau sampel part.', u: 'per part', p: [100, 250, 500, 1000], plus: true, rel: 'reverse' },
+        { id: 'techdraw', c: 'engineering', n: 'Gambar teknik lengkap', d: 'Gambar kerja berdimensi, toleransi, dan daftar part siap diproduksi.', u: 'per gambar', p: [50, 150, 350, 750] },
+        { id: 'bom-prep', c: 'engineering', n: 'Penyusunan BOM', d: 'Bill of Material rapi dari gambar atau daftar part yang berantakan.', u: 'per produk', p: [100, 250, 500, 1000], plus: true, rel: 'bom' },
+        { id: 'mbom', c: 'engineering', n: 'Struktur MBOM', d: 'Ubah EBOM menjadi MBOM sesuai urutan proses dan aturan make/buy Anda.', u: 'per produk', p: [150, 350, 750, 2000], plus: true, rel: 'bom' },
+        { id: 'flow', c: 'engineering', n: 'Diagram alir proses', d: 'Alur proses produksi atau administrasi yang mudah dibaca semua orang.', u: 'per alur', p: [100, 250, 500, 1000], plus: true },
+        { id: 'sop', c: 'engineering', n: 'Penyusunan SOP', d: 'SOP dan instruksi kerja bergambar, satu halaman per pekerjaan.', u: 'per SOP', p: [100, 250, 500, 1000], plus: true, rel: 'umkm' },
+        { id: 'oee', c: 'engineering', n: 'Dashboard OEE', d: 'Dashboard OEE, stop time, dan penyebab berhenti dari data yang sudah Anda catat.', u: 'per dashboard', p: [250, 500, 1000, 3000], plus: true, rel: 'dashboard' },
+        { id: 'downtime', c: 'engineering', n: 'Analisis downtime', d: 'Urutkan penyebab mesin berhenti dan usulan tindakannya.', u: 'per mesin/lini', p: [150, 350, 750, 2000], plus: true, rel: 'robot' },
+        { id: 'costdown', c: 'engineering', n: 'Analisis pengurangan biaya', d: 'Cari pemborosan di proses dan hitung perkiraan penghematannya.', u: 'per proses', p: [250, 500, 1000], last: 'custom', rel: 'costing' },
+        /* office */
+        { id: 'formula', c: 'office', n: 'Rumus Excel', d: 'Rumus yang salah, lambat, atau belum ada, saya buatkan dan jelaskan.', u: 'per kasus', p: [25, 75, 150, 300] },
+        { id: 'excel-auto', c: 'office', n: 'Otomasi Excel', d: 'Pekerjaan salin-tempel berulang jadi satu klik.', u: 'per alur', p: [75, 200, 400, 750], rel: 'automation' },
+        { id: 'excel-dash', c: 'office', n: 'Dashboard Excel', d: 'Ringkasan visual dari data Excel Anda, siap dipakai rapat.', u: 'per dashboard', p: [100, 250, 500, 1000], plus: true },
+        { id: 'cleaning', c: 'office', n: 'Perapian data', d: 'Data dobel, format campur, dan kolom berantakan dirapikan.', u: 'per file', p: [50, 150, 300, 500] },
+        { id: 'ppt', c: 'office', n: 'Presentasi PowerPoint', d: 'Slide rapi dan mudah dibaca untuk kerja, kampus, atau pitching.', u: 'per presentasi', p: [50, 150, 300, 750] },
+        { id: 'word', c: 'office', n: 'Format dokumen Word', d: 'Daftar isi, penomoran, heading, dan tata letak dirapikan.', u: 'per dokumen', p: [35, 100, 200, 400] },
+        { id: 'report', c: 'office', n: 'Laporan otomatis', d: 'Laporan harian atau mingguan yang tersusun sendiri dari data mentah.', u: 'per laporan', p: [100, 300, 750, 1500], plus: true, rel: 'automation' },
+        { id: 'gsheets', c: 'office', n: 'Sistem Google Sheets', d: 'Form, database, dan rekap di Google Sheets untuk tim kecil.', u: 'per sistem', p: [100, 250, 500, 1000], plus: true },
+        /* AI & otomasi */
+        { id: 'chatbot', c: 'otomasi', n: 'Chatbot AI', d: 'Chatbot yang menjawab pertanyaan pelanggan dari informasi usaha Anda.', u: 'per bot', p: [150, 350, 750, 2000], plus: true },
+        { id: 'wa-auto', c: 'otomasi', n: 'Otomasi WhatsApp', d: 'Balasan otomatis, label pelanggan, dan pengingat pesanan.', u: 'per alur', p: [150, 350, 750, 2000], plus: true,
+          note: 'Memakai fitur resmi WhatsApp Business atau API resmi. Biaya API dari Meta dibayar terpisah. Tidak untuk kirim pesan massal ke nomor yang tidak memberi izin.' },
+        { id: 'email-auto', c: 'otomasi', n: 'Otomasi email', d: 'Email konfirmasi, tindak lanjut, dan laporan terkirim sendiri.', u: 'per alur', p: [100, 250, 500, 1500], plus: true },
+        { id: 'crm', c: 'otomasi', n: 'CRM sederhana', d: 'Daftar pelanggan, status penawaran, dan jadwal tindak lanjut di satu tempat.', u: 'per sistem', p: [250, 500, 1000, 3000], plus: true },
+        { id: 'workflow', c: 'otomasi', n: 'Otomasi alur kerja', d: 'Hubungkan form, sheet, email, dan notifikasi supaya tidak diketik ulang.', u: 'per alur', p: [150, 350, 750, 2000], plus: true },
+        { id: 'ai-report', c: 'otomasi', n: 'Laporan dengan AI', d: 'Ringkasan laporan dari data mentah dengan bantuan AI, dicek manusia.', u: 'per laporan', p: [150, 350, 750, 2000], plus: true },
+        { id: 'tools', c: 'otomasi', n: 'Aplikasi internal', d: 'Aplikasi kecil untuk kebutuhan khusus tim Anda.', u: 'per aplikasi', p: [250, 750, 1500, 5000], plus: true, rel: 'erp' },
+        /* website */
+        { id: 'web-porto', c: 'website', n: 'Website portofolio', d: 'Website pribadi untuk menunjukkan pengalaman dan hasil kerja.', u: 'per website', p: [150, 300, 500, 1000], plus: true, hot: true },
+        { id: 'landing', c: 'website', n: 'Landing page', d: 'Satu halaman untuk satu produk atau promo, dengan tombol WhatsApp.', u: 'per halaman', p: [250, 500, 1000, 2000], plus: true },
+        { id: 'compro', c: 'website', n: 'Company profile', d: 'Website profil perusahaan: layanan, portofolio, dan kontak.', u: 'per website', p: [500, 1000, 2000, 5000], plus: true },
+        { id: 'web-umkm', c: 'website', n: 'Website UMKM', d: 'Website usaha kecil dengan katalog produk dan pemesanan lewat WhatsApp.', u: 'per website', p: [350, 750, 1500, 3000], plus: true },
+        { id: 'web-org', c: 'website', n: 'Website organisasi', d: 'Website komunitas, himpunan, atau acara.', u: 'per website', p: [250, 500, 1000, 2000], plus: true },
+        { id: 'web-catalog', c: 'website', n: 'Website katalog', d: 'Katalog produk dengan filter dan halaman detail.', u: 'per website', p: [500, 1000, 2000, 4000], plus: true },
+        { id: 'webapp', c: 'website', n: 'Web aplikasi', d: 'Aplikasi berbasis web untuk proses bisnis tertentu.', u: 'per aplikasi', p: [null, 1000, 3000, 5000], plus: true },
+        { id: 'web-care', c: 'website', n: 'Perawatan website', d: 'Update isi, perbaikan, dan cek rutin website yang sudah jalan.', u: 'per bulan', p: [50, 150, 300], last: 'monthly' },
+        /* karier */
+        { id: 'cv', c: 'karier', n: 'Pembuatan CV', d: 'CV baru yang rapi dan sesuai lowongan yang dituju.', u: 'per CV', p: [50, 100, 200, 350], hot: true },
+        { id: 'cv-redesign', c: 'karier', n: 'Desain ulang CV', d: 'CV lama dirapikan tampilan dan kalimatnya.', u: 'per CV', p: [35, 75, 150, 250] },
+        { id: 'linkedin', c: 'karier', n: 'Optimasi LinkedIn', d: 'Headline, ringkasan, dan pengalaman ditulis ulang supaya mudah ditemukan.', u: 'per profil', p: [50, 125, 250, 400] },
+        { id: 'porto-pdf', c: 'karier', n: 'Portofolio PDF', d: 'Portofolio hasil kerja dalam satu file PDF yang mudah dikirim.', u: 'per portofolio', p: [75, 150, 250, 400] },
+        { id: 'cover', c: 'karier', n: 'Surat lamaran', d: 'Surat lamaran dan isi email lamaran untuk satu lowongan.', u: 'per surat', p: [35, 75, 125, 200] },
+        { id: 'branding', c: 'karier', n: 'Personal branding', d: 'Arah profil, foto, bio, dan contoh postingan untuk LinkedIn atau Instagram.', u: 'per paket', p: [null, 200, 400, 750] },
+        { id: 'interview', c: 'karier', n: 'Persiapan interview', d: 'Latihan tanya jawab sesuai posisi, dengan catatan perbaikan.', u: 'per paket', p: [50, 150, 300, 500] },
+        /* akademik & kreatif */
+        { id: 'research-viz', c: 'akademik', n: 'Visualisasi riset', d: 'Grafik dan diagram dari data penelitian Anda, rapi untuk laporan atau sidang.', u: 'per paket', p: [100, 250, 500, 1000], plus: true },
+        { id: 'poster', c: 'akademik', n: 'Poster riset', d: 'Poster ilmiah atau poster lomba dari materi yang sudah Anda tulis.', u: 'per poster', p: [100, 250, 500, 750] },
+        { id: 'journal', c: 'akademik', n: 'Ringkasan jurnal', d: 'Ringkasan isi jurnal untuk membantu Anda memahami dan mencari referensi.', u: 'per jurnal', p: [50, 125, 250, 500] },
+        { id: 'infographic', c: 'akademik', n: 'Infografis', d: 'Informasi padat dibuat jadi satu gambar yang mudah dibaca.', u: 'per infografis', p: [75, 200, 400, 750] },
+        { id: 'proposal-fmt', c: 'akademik', n: 'Format proposal', d: 'Proposal kegiatan atau penelitian dirapikan sesuai pedoman.', u: 'per dokumen', p: [50, 150, 300, 500] },
+        { id: 'acad-porto', c: 'akademik', n: 'Portofolio akademik', d: 'Kumpulan karya, prestasi, dan riset untuk beasiswa atau S2.', u: 'per portofolio', p: [100, 250, 500, 1000], plus: true },
+        { id: 'biz-proposal', c: 'akademik', n: 'Proposal bisnis', d: 'Proposal penawaran atau kerja sama yang rapi dan meyakinkan.', u: 'per proposal', p: [150, 350, 750, 1500], plus: true },
+        /* kelas privat */
+        { id: 'c-excel', c: 'kelas', n: 'Kelas Excel', d: 'Dari rumus dasar sampai dashboard, memakai file kerja Anda.', u: 'per sesi', p: [50, 125, 250, 500], hot: true },
+        { id: 'c-ai', c: 'kelas', n: 'Kelas AI untuk kerja', d: 'Memakai ChatGPT, Claude, dan Gemini untuk pekerjaan sehari-hari dengan aman.', u: 'per sesi', p: [50, 150, 300, 750] },
+        { id: 'c-autocad', c: 'kelas', n: 'Kelas AutoCAD', d: 'Menggambar 2D dari nol sampai gambar kerja.', u: 'per sesi', p: [75, 150, 300, 750] },
+        { id: 'c-web', c: 'kelas', n: 'Kelas membuat website', d: 'Membuat dan mengunggah website sendiri sampai online.', u: 'per sesi', p: [75, 200, 400, 1000] },
+        { id: 'c-career', c: 'kelas', n: 'Coaching CV, LinkedIn & portofolio', d: 'Menyusun sendiri CV, profil LinkedIn, dan portofolio dengan bimbingan.', u: 'per sesi', p: [50, 150, 300, 500] },
+        { id: 'c-mfg', c: 'kelas', n: 'Dasar-dasar manufaktur', d: 'Alur produksi, QC, PPIC, dan istilah pabrik untuk pemula.', u: 'per sesi', p: [75, 200, 400, 1000] },
+        { id: 'c-bom', c: 'kelas', n: 'Pelatihan BOM & MBOM', d: 'Membaca dan menyusun BOM serta MBOM.', u: 'per sesi', p: [100, 250, 500, 1500] },
+        { id: 'c-oee', c: 'kelas', n: 'Pelatihan OEE & monitoring produksi', d: 'Menghitung OEE dan membaca data produksi untuk rapat.', u: 'per sesi', p: [100, 250, 500, 1500] },
+        { id: 'c-data', c: 'kelas', n: 'Kelas analisis data', d: 'Mengolah dan membaca data dengan Excel atau Google Sheets.', u: 'per sesi', p: [75, 200, 400, 1000] },
+        { id: 'c-present', c: 'kelas', n: 'Kelas presentasi', d: 'Menyusun slide dan berlatih membawakannya.', u: 'per sesi', p: [50, 150, 300, 750] },
+        { id: 'c-research', c: 'kelas', n: 'Kelas alat riset', d: 'Mendeley/Zotero, olah data, dan grafik untuk penelitian.', u: 'per sesi', p: [75, 200, 400, 1000] }
+      ]
+    },
 
     /* ---------------- tentang ---------------- */
     story: [
