@@ -218,7 +218,7 @@
       { k: 'r06', name: 'Ebook Level Up Diri', who: L('Karyawan', 'Employees'), text: L('Panduan pengembangan diri bergaya pixel.', 'A pixel-style self-development guide.') },
       { k: 'upgrade', name: 'Upgrade Core → Ultimate', who: L('Pemilik Core', 'Core owners'), text: L('Naik ke Ultimate tanpa membeli ulang.', 'Move up to Ultimate without buying again.') }
     ],
-    homeProducts: ['r07', 'r08', 'r09'],
+    homeProducts: ['r07', 'r08'],
     /* Produk sistem perusahaan yang punya demo dashboard */
     showcase: [
       { k: 'ws', name: L('LABORU Work System: Pabrik Terhubung', 'LABORU Work System: Connected Plant'), img: 'assets/img/g/ws-overview.webp', demo: 'demos/work-system/index.html', priceTxt: L('Lihat harga', 'See prices'), href: 'harga/#ws',
@@ -547,6 +547,8 @@
       [L('Pembayarannya bagaimana?', 'How does payment work?'), L('Bedah Data dibayar di awal. Proyek lain 50% di awal dan 50% saat serah terima, pakai invoice. LABORU Work System bisa langganan bulanan atau beli putus, setelah uji coba gratis 3 bulan.', 'The Data Review is paid upfront. Other projects are 50% upfront and 50% at hand-over, with an invoice. LABORU Work System is monthly or a one-off licence, after a free 3-month trial.')],
       [L('Kalau ada yang error setelah serah terima?', 'What if something breaks after hand-over?'), L('Perbaikan bug gratis 30 hari. Kalau lingkupnya berubah, kita bicarakan sebagai pekerjaan baru.', 'Bug fixes are free for 30 days. If the scope changes, we treat it as new work.')],
       [L('Bisa mulai dari Excel yang sudah kami pakai?', 'Can you start from the Excel we already use?'), L('Bisa, dan memang itu yang saya sarankan. Alat yang mengikuti kebiasaan tim lebih mungkin dipakai.', 'Yes, and that is what I recommend. A tool that follows the team’s habits is more likely to be used.')],
+      [L('Anda masih bekerja penuh waktu. Kalau nanti sibuk, sistemnya bagaimana?', 'You still have a full-time job. What happens to the system if you get busy?'), L('Sistemnya berjalan di komputer atau server Anda sendiri, tidak bergantung pada server saya. Saat serah terima, semua file dan panduan pemakaian ikut diserahkan, dan tim Anda dilatih sampai bisa memakainya tanpa saya.', 'The system runs on your own computer or server, not on mine. At hand-over you get every file and a user guide, and your team is trained until it can run without me.')],
+      [L('Apakah demo ini memakai data pabrik tempat Anda bekerja?', 'Do these demos use data from the plant where you work?'), L('Tidak. Semua demo dibangun ulang dari nol dengan pabrik motor listrik fiktif: nama part, kode item, orang, dan angkanya rekaan. Yang saya bawa hanya pengalaman cara menyelesaikan masalahnya.', 'No. Every demo was rebuilt from scratch around a fictional electric-motorcycle plant: part names, item codes, people and numbers are made up. What I bring is the experience of how to solve the problem.')],
       [L('Pekerjaan apa yang tidak Anda ambil?', 'What work do you not take?'), L('Pekerjaan yang bersinggungan dengan pemberi kerja saya, pemasoknya, atau pesaing langsungnya, dan pekerjaan yang mengharuskan saya hadir di lokasi pada jam kerja.', 'Work that touches my employer, its suppliers or its direct competitors, and work that needs me on site during working hours.')]
     ]
   };
@@ -559,8 +561,8 @@
   S.v2 = {
     hello: L('Halo, saya', 'Hello, I’m'),
     bigword: 'PORTOFOLIO',
-    role: L('Production engineer · manufaktur alat berat', 'Production engineer · heavy-equipment manufacturing'),
-    line: L('Production engineer yang menguasai visualisasi, otomatisasi, analisis, efisiensi, dan optimasi untuk perbaikan yang membuat perusahaan maupun UMKM naik kelas. Terbiasa bekerja dengan standar Jepang.', 'A production engineer who brings visualisation, automation, analysis, efficiency and optimisation to improvements that help companies and small businesses level up. Used to working with Japanese standards.'),
+    role: L('Production engineer · sistem data untuk pabrik & workshop', 'Production engineer · data systems for plants & workshops'),
+    line: L('Saya mengubah data pabrik yang tercecer di buku, Excel, dan grup WhatsApp menjadi jawaban: order mana yang bakal telat, kenapa mesin sering berhenti, dan berapa biaya prosesnya sebenarnya.', 'I turn plant data scattered across notebooks, Excel and WhatsApp groups into answers: which orders will be late, why machines keep stopping, and what a process really costs.'),
     see: L('Lihat karya', 'See the work'),
     heroFeat: [
       ['wrench', L('Teknik', 'Engineering'), L('Pengelasan, CNC, inspeksi, Bill of Material, dan estimasi biaya.', 'Welding, CNC, inspection, bills of material and cost estimates.')],
@@ -570,7 +572,7 @@
     stats: [[L('sejak', 'since'), '2016', L('di dunia manufaktur', 'in manufacturing')], ['7', '', L('pabrik & bengkel tempat saya belajar dan bekerja', 'plants and shops I’ve learned and worked in')], ['10', '', L('alat yang bisa langsung dicoba', 'tools you can try right now')]],
     places: L('Pernah belajar dan bekerja di', 'Learned and worked at'),
     placeList: ['smk', 'lintech', 'ispat', 'unesa', 'garnesa', 'pal', 'drb', 'gen', 'kawamura', 'hcmi', 'laboru'],
-    s1: { n: '01 / KARYA', a: L('Lihat dulu,', 'Look first,'), b: L('baru membaca.', 'read later.'), lead: L('Cuplikan alat yang saya bangun. Klik untuk memperbesar. Semua demo menggunakan data contoh.', 'Previews of tools I’ve built. Click to enlarge. Every demo runs on sample data.') },
+    s1: { n: '01 / KARYA', a: L('Lihat dulu,', 'Look first,'), b: L('baru membaca.', 'read later.'), lead: L('Cuplikan alat yang saya bangun. Klik untuk memperbesar. Semua demo saya bangun ulang dari nol di luar jam kerja, memakai pabrik motor listrik fiktif. Tidak ada data, kode, drawing, atau proses dari pemberi kerja mana pun.', 'Previews of tools I’ve built. Click to enlarge. I rebuilt every demo from scratch outside working hours, around a fictional electric-motorcycle plant. No data, code, drawings or processes from any employer.') },
     filters: [['all', L('Semua', 'All')], ['analitik', L('Analitik', 'Analytics')], ['workflow', L('Fasilitas & workflow', 'Facility & workflow')], ['bom', 'Bill of Material'], ['sistem', L('ERP, ISO & optimasi', 'ERP, ISO & optimisation')], ['laboru', L('Game & produk', 'Games & products')]],
     s3: { n: '02 / SINGKATNYA', a: L('Paham prosesnya.', 'I know the process.'), b: L('Rapi hasilnya.', 'I tidy the result.'),
       text: L('Sejak 2016 saya berpindah posisi di manufaktur: welder, programmer CNC, QC, sampai production engineer. Saya terbiasa memulai dari kondisi yang berantakan sampai menjadi rapi dan maksimal.', 'Since 2016 I’ve moved through manufacturing roles: welder, CNC programmer, QC, production engineer. I’m used to starting from a messy situation and leaving it tidy and running at its best.'),
