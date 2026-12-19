@@ -130,10 +130,10 @@ footer{padding:44px 0 64px;color:var(--fg2);font-size:13px}
         return l.to ? '<a class="lv" href="#' + l.to + '">' + inner + '</a>' : '<div class="lv">' + inner + '</div>';
       }).join('') + '</div>' +
       '<h3 class="sub">Ketentuan singkat</h3><div class="terms">' +
-      '<div><b>Gratis</b>Konsultasi 10 menit, demo, dan rekomendasi awal. Pengerjaan, desain, dan mengajar mulai dari paket Simple.</div>' +
+      '<div><b>Konsultasi gratis</b>Perorangan 10 menit, perusahaan dan pabrik 20 menit. Termasuk demo dan rekomendasi awal. Pengerjaan, desain, dan mengajar mulai dari paket Simple.</div>' +
       '<div><b>Pembayaran</b>Harga dan lingkup ditulis dulu di penawaran. Proyek perusahaan: 50% di awal, 50% saat serah terima.</div>' +
       '<div><b>Kerahasiaan</b>Data tetap milik Anda dan dihapus dari perangkat saya setelah selesai. Siap tanda tangan NDA.</div></div>' +
-      '<div class="acts"><a class="btn pri" href="' + mail('Konsultasi gratis 10 menit') + '">Konsultasi gratis 10 menit →</a></div>';
+      '<div class="acts"><a class="btn pri" href="' + mail('Konsultasi gratis 10 menit (perorangan)') + '">Perorangan: konsultasi 10 menit →</a><a class="btn" href="' + mail('Konsultasi gratis 20 menit (perusahaan)') + '">Perusahaan: ngobrol 20 menit →</a></div>';
   }
   function rowItem(i) {
     return '<a class="row" href="#' + i.id + '"><span><b>' + esc(i.n) + (i.hot ? '<span class="hot">populer</span>' : '') + '</b><small>' + esc(i.d) + '</small></span><span class="pr">mulai <b>' + rb(minOf(i)) + '</b><br>' + esc(i.u) + '</span><span class="ar" aria-hidden="true">→</span></a>';
@@ -153,7 +153,7 @@ footer{padding:44px 0 64px;color:var(--fg2);font-size:13px}
       : itemsOf(k).map(rowItem).join('');
     return crumb([[tx(c.n)]]) + '<h2>' + esc(tx(c.n)) + '</h2><p class="lead">' + esc(tx(c.d)) + (c.svc ? ' Dikerjakan bertahap dengan demo mingguan.' : ' Buka jasanya untuk melihat isi tiap paket.') + '</p>' +
       (c.note ? '<p class="note">' + esc(c.note) + '</p>' : '') + '<div class="list" style="margin-top:18px">' + body + '</div>' +
-      '<div class="acts"><a class="btn" href="#">← Semua kategori</a><a class="btn pri" href="' + mail('Konsultasi: ' + tx(c.n)) + '">Tanya dulu, gratis →</a></div>';
+      '<div class="acts"><a class="btn" href="#">← Semua kategori</a><a class="btn pri" href="' + mail('Konsultasi: ' + tx(c.n)) + '">' + (c.svc ? 'Ngobrol 20 menit, gratis' : 'Tanya 10 menit, gratis') + ' →</a></div>';
   }
 
   /* ---------- tingkat 3: detail ---------- */
@@ -181,7 +181,7 @@ footer{padding:44px 0 64px;color:var(--fg2);font-size:13px}
       '<p class="meta">Durasi: ' + esc(tx(s.time)) + ' · Untuk: ' + esc(tx(s.who)) + '</p>' +
       '<ul class="t">' + s.get.map(function (g) { return '<li>' + esc(tx(g)) + '</li>'; }).join('') + '</ul><p class="lim"><b>Batasan:</b> ' + esc(tx(s.limits)) + '</p>' +
       '<div class="acts" style="margin-top:6px"><a class="btn pri" href="' + mail('Penawaran: ' + tx(s.name)) + '">Minta penawaran</a>' + (s.demo ? '<a class="btn" href="../' + s.demo + '">Coba demo</a>' : '') + '</div></div>' +
-      '<div class="acts"><a class="btn" href="#k-pabrik">← Semua proyek perusahaan</a></div>';
+      '<div class="acts"><a class="btn" href="#k-pabrik">← Semua proyek perusahaan</a><a class="btn" href="' + mail('Konsultasi 20 menit: ' + tx(s.name)) + '">Ngobrol 20 menit dulu, gratis</a></div>';
   }
 
   /* ---------- router: #, #k-kategori, #id-jasa, #kode-produk ---------- */

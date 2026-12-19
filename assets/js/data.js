@@ -322,7 +322,7 @@
        rel: id proyek perusahaan (daftar services) untuk lingkup yang lebih besar. Tambah jasa = tambah satu baris di items. */
     catalog: {
       levels: [
-        { k: 'free', n: L('Gratis · Perkenalan', 'Free · Intro'), p: 'Rp0', d: L('Konsultasi 10 menit, demo hasil kerja, dan rekomendasi awal.', 'A 10-minute consult, a demo of past work and a first recommendation.') },
+        { k: 'free', n: L('Gratis · Perkenalan', 'Free · Intro'), p: 'Rp0', d: L('Konsultasi 10 menit (perorangan) atau 20 menit (perusahaan), demo, dan rekomendasi awal.', 'A 10-minute consult (individuals) or 20 minutes (companies), a demo of past work and a first recommendation.') },
         { k: 'simple', n: 'Simple', p: L('Rp25–100 rb', 'Rp25–100k'), d: L('Perbaikan kecil, dokumen singkat, atau sesi singkat.', 'Small fixes, a short document or a short session.') },
         { k: 'standard', n: 'Standard', p: L('Rp100–300 rb', 'Rp100–300k'), d: L('Saya kerjakan sampai selesai, hasil siap dipakai.', 'I finish the job; the result is ready to use.') },
         { k: 'pro', n: 'Professional', p: L('Rp300–750 rb', 'Rp300–750k'), d: L('Lebih lengkap: desain, personalisasi, dan pendampingan.', 'More complete: design, personalisation and support.') },
