@@ -13378,7 +13378,7 @@ window.grafX=grafX;window.ARCX={alistData,priceDB,koUsage,stDetail,stackCols,hba
    Database gambar: Export sistem (Item Code, Item Name, File Path, …) + folder gambar — preview & cari. Semua lokal. */
 (()=>{
 const PK=window.PK={rows:[],img:{},out:{},db:null,sel:-1};const COLORS=['ED PAINT','HG BLACK','N10 BLACK','RELIABLE ORANGE'];
-S.pk=Object.assign({base:'C:\\LABORU\\Demo)\\Part ED',sub:'20 Ton',q:'',tab:'make',contrast:1.15,lv:48},S.pk||{});
+S.pk=Object.assign({base:'C:\\LABORU\\Demo)\\Part ED',sub:'150cc',q:'',tab:'make',contrast:1.15,lv:48},S.pk||{});
 const idbP=(k,v)=>idb().then(d=>new Promise(a=>{const t=d.transaction('f','readwrite');t.objectStore('f').put(v,k);t.oncomplete=()=>a()})),idbG=k=>idb().then(d=>new Promise(a=>{const q=d.transaction('f').objectStore('f').get(k);q.onsuccess=()=>a(q.result)}));
 idbG('pk:rows').then(r=>{if(r&&!PK.rows.length){PK.rows=r.rows||[];(r.imgs||[]).forEach(([k,b])=>PK.img[k]=b);if(V.view==='pk')draw()}});
 idbG('pk:db').then(d=>{if(d)PK.db=d});
@@ -13423,7 +13423,7 @@ window.pkFiles=async files=>{let n=0;for(const f of files){if(/\.(png|jpe?g|bmp|
     if(keyIdx(H,/file\s*path/i)>=0&&ic>=0){return pkDb(T,f.name)}const IM=await xlImgs(T);let ni=0;for(let ri=1;ri<T.length;ri++){const r=T[ri];const code=r[ic<0?0:ic];if(!code)continue;addRow({code,color:cc>=0&&r[cc]?String(r[cc]).toUpperCase():'N10 BLACK',note:nc>=0?r[nc]||'':'',sub:sc>=0&&r[sc]?r[sc]:S.pk.sub});if(IM[ri]){await attach(code,IM[ri]);ni++}n++}if(ni)toast(ni+' gambar diambil dari Excel (sesuai baris Item Code).')}}
   persist();toast(n+' item / gambar ditambahkan.');pkDraw()};
 window.pkTpl=async()=>{const wb=new ExcelJS.Workbook(),ws=wb.addWorksheet('PICKING LIST');ws.addRow(['Item Code','Gambar (tempel screenshot 3D di sel ini — Place over cell / in cell)','Warna (pilih SATU: ED PAINT / HG BLACK / N10 BLACK / RELIABLE ORANGE)','Catatan (opsional, mis. ADA LUBANG)','Sub folder (opsional, mis. 20 Ton)']);
-  [['MX848/88031','','N10 BLACK','','20 Ton'],['MX122/65819','','ED PAINT','ADA LUBANG','20 Ton']].forEach(r=>ws.addRow(r));ws.getRow(1).font={bold:true};ws.getRow(1).alignment={wrapText:true,vertical:'middle'};ws.columns=[{width:16},{width:34},{width:24},{width:26},{width:14}];for(let r=2;r<=40;r++)ws.getRow(r).height=110;
+  [['MX848/88031','','N10 BLACK','','150cc'],['MX122/65819','','ED PAINT','ADA LUBANG','150cc']].forEach(r=>ws.addRow(r));ws.getRow(1).font={bold:true};ws.getRow(1).alignment={wrapText:true,vertical:'middle'};ws.columns=[{width:16},{width:34},{width:24},{width:26},{width:14}];for(let r=2;r<=40;r++)ws.getRow(r).height=110;
   for(let r=2;r<=300;r++)ws.getCell('C'+r).dataValidation={type:'list',allowBlank:true,formulae:['"ED PAINT,HG BLACK,N10 BLACK,RELIABLE ORANGE"']};dlf(new Blob([await wb.xlsx.writeBuffer()]),'TEMPLATE_PICKING_LIST.xlsx')};
 /* ---------- simpan bulk + CSV ---------- */
 const csvPath=r=>[S.pk.base.replace(/[\\/]+$/,''),r.sub].filter(Boolean).join('\\')+'\\'+r.code+'.png';
@@ -14128,7 +14128,7 @@ start();
 (()=>{
 const DEMO=window.DEMO={on:false};let REAL=null;
 let sd=7;const rnd=()=>{sd=(sd*16807)%2147483647;return(sd-1)/2147483646},pick=a=>a[Math.floor(rnd()*a.length)],r2=(a,b,d=2)=>+(a+rnd()*(b-a)).toFixed(d);
-const NAMES=['BRACKET','COVER;MOTOR','SWINGARM','RANGKA','FRAME;BATERAI','ADD;RANGKA','BRACKET;CONTROLLER','PLATE;STEP','COVER;UNDER','STAY;KABEL','GUARD;CYLINDER','BOSS;PIN','COVER;TANGKI','COVER;SAMPING','BEHEL','BRACKET;LAMP','SUPPORT;JOK','COVER;REAR','BRACKET;BATTERY','PLATE;BASE','FRAME;UTAMA','BRACKET;CHARGER','COVER;TOOL BOX','STAY;MIRROR'];
+const NAMES=['BRACKET','COVER;MOTOR','SWINGARM','RANGKA','FRAME;BATERAI','ADD;RANGKA','BRACKET;CONTROLLER','PLATE;STEP','COVER;UNDER','STAY;KABEL','GUARD;RANTAI','BOSS;PIN','COVER;TANGKI','COVER;SAMPING','BEHEL','BRACKET;LAMP','SUPPORT;JOK','COVER;REAR','BRACKET;BATTERY','PLATE;BASE','FRAME;UTAMA','BRACKET;CHARGER','COVER;TOOL BOX','STAY;MIRROR'];
 const PCS=['S023HB','S023TY','CA20HB','S003FB','P023TY','S123HB','CA20TY','P003MB'];
 function build(){sd=7;const today=new Date().toISOString().slice(0,10),now=new Date().toISOString();
   /* referensi PT demo */const price={},layer={},legend={TY:'WP Taxy Yellow',HB:'WP High Gloss Black',FB:'Ftalit Black',MB:'Mightylac Black'};PCS.forEach(k=>{const b=/^CA/.test(k)?3.1:/^S1/.test(k)?4.6:/^P/.test(k)?3.4:2.7;price[k]={2025:+(b*0.95).toFixed(3),2026:b,2027:+(b*1.06).toFixed(3)};layer[k]=/^CA/.test(k)?['ED','Cream KP','Top Coat']:/^S1/.test(k)?['Primer Cream','Cream KP','Top Coat']:['Cream KP','Top Coat']});
@@ -16561,7 +16561,8 @@ async function bgDemo(){
 }
 /* contoh improvement (menu Update data · Akunting vs Produksi) */
 function demoImp(){const out=[],d=n=>new Date(Date.now()+n*864e5).toISOString().slice(0,10),K=[['ST','WD','menit',[12,60]],['ST','MC','menit',[8,35]],['PT','PT','USD',[3,14]],['KO','WD','USD',[0.8,6]]],ACT=['Optimasi parameter las robot','Ganti metode fixture','Kurangi layer cap','Ganti cat 2 lapis','Kawat 1,4 mm','Positioner datar','Shortening path robot','Eliminasi top coat area tersembunyi'];
-  for(let i=0;i<16;i++){const[k,pr,sat,[a,b]]=K[i%4],bb=r2(a,b,2),ss=+(bb*r2(.78,.97,2)).toFixed(2);out.push({e:d(-200+i*22),t:d(-210+i*22),k,a:ACT[i%ACT.length],u:i%5===4?'REKONDISI':'MX',it:'DEMO'+String(101+(i*7)%60).padStart(5,'0'),pr,b:bb,s:ss,sat,ket:'demo'})}
+  const FG=['MX110-V1_TYPE_A','MX125-V1_TYPE_A','MX150-V1_TYPE_A','MX155-V2_TYPE_A','MX160-V1_TYPE_K','MX250-V2_TYPE_E','MX125-V2_TYPE_A','MX150-V2_TYPE_E'],SFG=i=>'DEMO'+String(201+(i*6)%36).padStart(5,'0'),RK=i=>'DEMO'+String(278+(i*4)%20).padStart(5,'0');
+  for(let i=0;i<16;i++){const[k,pr,sat,[a,b]]=K[i%4],rek=i%5===4,bb=r2(a,b,2),ss=+(bb*r2(.85,.97,2)).toFixed(2),it=rek?RK(i):k==='ST'&&i%2?SFG(i):FG[i%FG.length];out.push({e:d(-170+i*10),t:d(-176+i*10),k,a:ACT[i%ACT.length],u:rek?'REKONDISI':'MX',it,pr,b:bb,s:ss,sat,ket:'demo'})}
   return out}
 function bgReal(){if(!REAL_BG)return;S.bg=REAL_BG;REAL_BG=null;Object.keys(window.__XFS||{}).forEach(k=>delete __XFS[k]);Object.keys(BGX).forEach(k=>delete BGX[k]);if(window.BGG)BGG.data=null}
 
@@ -16576,16 +16577,16 @@ async function partImg(i,nm){const c=document.createElement('canvas');c.width=90
   x.fillStyle='#3F3F46';x.beginPath();x.ellipse(cx+w*.2,cy+d*.2,26,14,0,0,Math.PI*2);x.fill();
   return await new Promise(a=>c.toBlob(a,'image/png'))}
 async function pkDemo(){if(!window.PK)return;REAL_PK={rows:PK.rows,img:PK.img,out:PK.out,db:PK.db};
-  const COL=['ED PAINT','HG BLACK','N10 BLACK','RELIABLE ORANGE'],NM=['BRACKET;LAMP','COVER;UNDER','STAY;KABEL','PLATE;STEP','GUARD;CYLINDER','BRACKET;BATTERY','SUPPORT;JOK','COVER;TOOL BOX'];
+  const COL=['ED PAINT','HG BLACK','N10 BLACK','RELIABLE ORANGE'],NM=['BRACKET;LAMP','COVER;UNDER','STAY;KABEL','PLATE;STEP','GUARD;RANTAI','BRACKET;BATTERY','SUPPORT;JOK','COVER;TOOL BOX'];
   PK.rows=[];PK.img={};PK.out={};PK.db=null;
-  for(let i=0;i<NM.length;i++){const code='DEMO'+String(5100201+i*13);PK.rows.push({code,color:COL[i%4],note:i%3===0?'ADA LUBANG':'',sub:'20 Ton',ann:[],nm:NM[i]});PK.img[code]=await partImg(i,NM[i])}}
+  for(let i=0;i<NM.length;i++){const code='DEMO'+String(5100201+i*13);PK.rows.push({code,color:COL[i%4],note:i%3===0?'ADA LUBANG':'',sub:'150cc',ann:[],nm:NM[i]});PK.img[code]=await partImg(i,NM[i])}}
 function pkReal(){if(!REAL_PK)return;Object.assign(PK,REAL_PK);REAL_PK=null}
 
 /* --------------------------------------------- ROBOT WELDING (sintetis) */
 function robotDemo(eng){
   const dbk={},prg={},subNames={},manualLen={},mainInfo={};
   const mkDbk=(no,nm,layers,base)=>{dbk[no]={no,name:nm,info:[],groove:{angle:90,type:'H-FIL'},passes:[...Array(layers)].map((_,k)=>({layer:k+1,amp:Math.round(base+k*r2(10,40,0)),volt:Math.round(r2(90,98,0)),speed:r2(26,52,1),weaveRef:0,weaveAmp:Math.round(r2(0,8,0)),weaveFreq:Math.round(r2(80,150,0)),weavePause:0,shiftLR:0,shiftUD:0,craterTime:r2(2,3,1),craterAmp:Math.round(r2(140,200,0)),craterVolt:92,cond:170}))}};
-  const PLACES=['Boss swingarm kanan','Boss swingarm kiri','Side plate joint','Bracket cylinder','Long joint atas','Long joint bawah','Boss pin tengah','Rib penguat','Cover plate','Boss kipas'];
+  const PLACES=['Boss swingarm kanan','Boss swingarm kiri','Side plate joint','Bracket shock','Long joint atas','Long joint bawah','Boss pin tengah','Rib penguat','Cover plate','Boss stang'];
   const models=[['MX150-V1','SWINGARM 150cc'],['MX155-V1','RANGKA 155cc'],['MX125-V1','SWINGARM 125cc'],['MX250-V2','RANGKA 250cc'],['MX110','SWINGARM 110cc MF']];
   let dno=100,pno=500;
   models.forEach(([m,part],mi)=>{const main=10+mi,calls=[950];const nSub=6+mi%3*2;
